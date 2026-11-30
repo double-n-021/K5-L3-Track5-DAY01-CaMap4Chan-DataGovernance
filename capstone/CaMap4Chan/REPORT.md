@@ -191,14 +191,13 @@ Nhóm đề cử **Thẻ 1: Cổng khóa triển khai mô hình có điều ki�
 
 ## Dòng thời gian sự cố
 
-- **Độ trễ phát hiện và xử lý:** Hệ thống vận hành liên tục khoảng **4 năm** (`2015-2019`, hồ sơ rút gọn không ghi ngày/tháng cụ thể của mốc kích hoạt và mốc dừng) trước khi bị dừng, và mất thêm gần 4 năm đến khi Ủy ban Hoàng gia công bố báo cáo ngày `07/07/2023` (`docs/ho-so-ca/robodebt.md` dòng 1, 3, 7; `docs/lab/lab-ngay-1.html` `D1`, `D4`, `D6`).
+| Ngày | Sự kiện | Ai thấy hoặc làm | Nguồn |
+| --- | --- | --- | --- |
+| Năm 2015 (hồ sơ rút gọn không nêu ngày/tháng cụ thể) | Khởi chạy chương trình Robodebt: hệ thống tự động tính nợ trợ cấp của người dân bằng cách lấy trung bình thu nhập năm chia đều cho từng kỳ, trái với luật tính theo thu nhập thực của từng kỳ. | Cơ quan triển khai chương trình phúc lợi của Chính phủ Úc đưa hệ thống tự động vào vận hành (hồ sơ rút gọn không nêu đích danh cá nhân phê duyệt). | `docs/ho-so-ca/robodebt.md` dòng 1, 3; `docs/lab/lab-ngay-1.html` D1, D2, D3 |
+| Giai đoạn 2015–2019 (hồ sơ rút gọn không nêu mốc ngày cụ thể) | Cơ chế tính nợ bằng trung bình thu nhập chạy liên tục trong nhiều năm trước khi bị dừng, tạo ra hàng trăm nghìn khoản nợ sai quy định pháp luật. | Hệ thống tự động phát hành khoản nợ qua nhiều năm; hồ sơ rút gọn không nêu đích danh ai phát hiện sai phạm trước khi dừng. | `docs/ho-so-ca/robodebt.md` dòng 1, 3; `docs/lab/lab-ngay-1.html` D1, D2, D4 |
+| Ngày 7/7/2023 | Ủy ban Hoàng gia (Royal Commission into the Robodebt Scheme) công bố báo cáo, kết luận cơ chế này là "thô thiển và tàn nhẫn", bất hợp pháp, ghi nhận hoàn 746 triệu AUD cho khoảng 381.000 người, tổng nợ xóa/giảm 1,751 tỷ AUD và đưa ra 57 khuyến nghị. | Ủy ban Hoàng gia công bố báo cáo điều tra chính thức (`robodebt.royalcommission.gov.au`). | `docs/ho-so-ca/robodebt.md` dòng 5, 7, 9; `docs/lab/lab-ngay-1.html` D5, D6, D7 |
 
-| Ngày | Sự kiện | Ai thấy hoặc làm (chức danh) | Nguồn (tệp, dòng) |
-|---|---|---|---|
-| 2015 | Bắt đầu triển khai hệ thống tự động tính nợ trợ cấp bằng cách lấy trung bình thu nhập năm chia đều cho từng kỳ, trái với luật tính theo thu nhập thực của từng kỳ. | Cơ quan triển khai chương trình Robodebt (hồ sơ rút gọn không nêu đích danh cá nhân). | `docs/ho-so-ca/robodebt.md` dòng 1, 3; `docs/lab/lab-ngay-1.html` `D1`, `D2`, `D3` |
-| 2015-2019 | Cách tính trái luật tiếp tục chạy nhiều năm mà không có quyết định chính thức tạm dừng hay hủy bỏ. | Bộ phận vận hành chương trình phúc lợi duy trì hệ thống tự động (hồ sơ rút gọn không nêu ai thấy lỗi trước). | `docs/ho-so-ca/robodebt.md` dòng 1, 3; `docs/lab/lab-ngay-1.html` `D1`, `D4` |
-| 2019 | Chương trình bị dừng; nhà nước phải hoàn 746 triệu AUD cho khoảng 381.000 người, tổng nợ bị xóa hoặc giảm là 1,751 tỷ AUD (đã gồm khoản hoàn). | Chính phủ Úc chấm dứt cơ chế tính nợ bình quân và thực hiện hoàn trả, xóa giảm nợ. | `docs/ho-so-ca/robodebt.md` dòng 1, 5; `docs/lab/lab-ngay-1.html` `D1`, `D5` |
-| 07/07/2023 | Ủy ban Hoàng gia (*Royal Commission into the Robodebt Scheme*) công bố báo cáo, gọi cơ chế này là "thô thiển và tàn nhẫn", không công bằng cũng không hợp pháp, và đưa ra 57 khuyến nghị. | Ủy ban Hoàng gia điều tra Robodebt. | `docs/ho-so-ca/robodebt.md` dòng 7, 9; `docs/lab/lab-ngay-1.html` `D6`, `D7` |
+* **Độ trễ phát hiện:** Không tính được số ngày chính xác vì hồ sơ rút gọn (`D1–D4`) chỉ nêu khoảng năm `2015–2019` mà không ghi ngày/tháng khởi chạy hay ngày/tháng dừng hệ thống; chỉ xác định được cơ chế tính nợ trái luật đã vận hành kéo dài suốt **nhiều năm (trong giai đoạn 2015–2019)** trước khi bị dừng và công bố báo cáo tổng kết vào ngày **7/7/2023** (`docs/ho-so-ca/robodebt.md` dòng 1, 3, 7; `docs/lab/lab-ngay-1.html` D1–D6).
 
 ## Phần A: Phiếu mổ xẻ (Câu 1-7)
 
@@ -217,14 +216,14 @@ Nhóm đề cử **Thẻ 1: Cổng khóa triển khai mô hình có điều ki�
 ### Thẻ 1
 
 | Mục | Nội dung |
-|---|---|
-| Tên kiểm soát | Cổng phê duyệt tuân thủ pháp lý thuật toán trước triển khai (*Legal Compliance Algorithm Release Gate*) |
-| Đặt ở đâu | AI: phê duyệt mô hình *(áp dụng tương đương cho hệ thống tự động trước khi đưa vào vận hành)* |
-| Ngưỡng hoặc điều kiện | 100% quy tắc/thuật toán tính nợ trợ cấp tự động trước khi đưa vào vận hành hoặc sửa đổi phải có chứng chỉ thẩm định pháp lý đạt trạng thái `LEGAL_APPROVED` xác nhận khớp quy định tính theo thu nhập thực từng kỳ và đầy đủ chữ ký số; nếu thiếu chứng chỉ hoặc có từ 1 điểm không khớp luật (`NON_COMPLIANT`), hệ thống tự động chặn triển khai (`D2`, `D3`, `D6`). |
-| Người ký (một chức danh) | Giám đốc Điều hành Chương trình Tuân thủ Phúc lợi (*Program Director, Welfare Compliance*) |
-| Tự động thế nào | Pipeline phát hành (`CI/CD Policy Gate`) tự động kiểm tra mã chứng chỉ `LEGAL_APPROVED`, đối chiếu bản băm (hash) mã nguồn công thức với bản đã thẩm định pháp lý và tự động khóa quyền phát hành lên môi trường sản xuất nếu thiếu phê duyệt điện tử. |
-| Bằng chứng để lại | Nhật ký `Legal Compliance Gate Log` có dấu thời gian (mã phiên bản thuật toán, hash mã nguồn, trạng thái `PASS/BLOCK`), văn bản thẩm định tuân thủ pháp chế đính kèm và chữ ký số phê duyệt của Giám đốc Điều hành Chương trình Tuân thủ Phúc lợi. |
-| Đáng làm không | Vế chi phí `120.000 AUD` < vế rủi ro `87.550.000 AUD`: **đáng làm**. *Giả định:* thiệt hại 1,751 tỷ AUD lấy từ `docs/ho-so-ca/robodebt.md` dòng 5 (`D5`); chi phí dựng cổng kiểm duyệt và quy trình ký số ~100.000 AUD, vận hành ~2.000 AUD/đợt × 10 đợt cập nhật công thức/năm; xác suất sự cố 5%/năm là ước đoán của nhóm. Kiểm tra nhạy cảm ở mức xác suất bảo thủ `0,1%/năm`: vế rủi ro = `0,1% × 1,751 tỷ AUD = 1.751.000 AUD/năm > 120.000 AUD/năm`, kiểm soát vẫn rất đáng làm. |
+| --- | --- |
+| Tên kiểm soát | Cổng thẩm định pháp lý và phê duyệt thuật toán tính nợ trước vận hành (Legal & Algorithmic Approval Gate) |
+| Đặt ở đâu | Bước của vòng đời dữ liệu, hoặc điểm kiểm soát AI | AI: phê duyệt mô hình |
+| Ngưỡng hoặc điều kiện | 100% quy tắc/công thức tính nợ trợ cấp tự động phải khớp quy định pháp luật tính theo thu nhập thực của từng kỳ và có biên bản thẩm định pháp lý đạt trạng thái PASSED; còn từ 1 điều kiện tuân thủ ở trạng thái OPEN hoặc sử dụng công thức trung bình thu nhập, hệ thống chặn hoàn toàn quyền đưa vào vận hành (`D2`, `D3`). |
+| Người ký | Giám đốc Điều hành Chương trình Tuân thủ Phúc lợi (Program Director, Welfare Compliance) |
+| Tự động thế nào | Hệ thống quản lý phát hành quy tắc nghiệp vụ (Rule/Model Release Gate) tự động kiểm tra cờ xác nhận tuân thủ pháp lý (`Legal_Compliance = PASSED`) và chữ ký số trong cơ sở dữ liệu quản trị; tự động khóa nút kích hoạt chạy tự động trên môi trường thật nếu thiếu xác nhận. |
+| Bằng chứng để lại | Nhật ký `Rule Release Gate Log` có dấu thời gian (mã phiên bản quy tắc tính nợ, kết quả thẩm định khớp luật, trạng thái PASS/BLOCK), biên bản thẩm định pháp lý đính kèm và chữ ký số của Giám đốc Điều hành Chương trình Tuân thủ Phúc lợi. |
+| Đáng làm không | Vế chi phí 120.000 AUD < vế rủi ro 87.550.000 AUD: đáng làm. Giả định: thiệt hại 1,751 tỷ AUD (tổng nợ bị xóa/giảm đã gồm 746 triệu AUD hoàn trả) lấy từ `docs/ho-so-ca/robodebt.md` dòng 5 (`D5`); chi phí dựng cổng thẩm định ~120.000 AUD; chi phí chạy là 0 AUD/lần (cho 12 đợt cập nhật quy tắc/năm) vì hệ thống tự động kiểm tra cờ trạng thái khi phát hành nên chi phí biên mỗi lần chạy bằng 0 và đã nằm trong hạ tầng cũng như công duyệt định kỳ; xác suất sự cố 5%/năm là ước đoán của nhóm. Kiểm tra nhạy cảm ở mức xác suất bảo thủ 0,1%/năm: vế rủi ro = 0,1% × 1,751 tỷ AUD = 1.751.000 AUD/năm > 120.000 AUD/năm, kiểm soát vẫn hoàn toàn đáng làm. |
 
 ### Thẻ 2
 
@@ -254,8 +253,9 @@ Nhóm đề cử **Thẻ 1: Cổng khóa triển khai mô hình có điều ki�
 
 Nhóm đề cử **Thẻ 1: Cổng phê duyệt tuân thủ pháp lý thuật toán trước triển khai** vì đây là kiểm soát rẻ nhất (**120.000 AUD/năm**, so với Thẻ 3 `254.160 AUD` và Thẻ 2 `425.000 AUD`) đồng thời chặn ngay công thức trái luật trước khi phát hành thông báo nợ cho người dân; nhóm khuyến nghị kết hợp Thẻ 2 (chặn dữ liệu thu nhập bình quân) và Thẻ 3 (cầu dao ngắt sau triển khai) thành ba lớp kiểm soát đồng bộ.
 
-| Việc cần làm | Chủ trì (một chức danh) | Hạn | Ưu tiên (cao, vừa, thấp) |
-|---|---|---|---|
-| Thiết lập Cổng phê duyệt tuân thủ pháp lý thuật toán (Thẻ 1) và chứng chỉ `LEGAL_APPROVED` trước triển khai | Giám đốc Điều hành Chương trình Tuân thủ Phúc lợi (*Program Director, Welfare Compliance*) | Tuần 1-2 sau phê duyệt | cao |
-| Triển khai Bộ lọc chặn dữ liệu thu nhập bình quân (`ACTUAL_PERIOD` Gate, Thẻ 2) | Trưởng quản trị Dữ liệu Phúc lợi (*Head of Welfare Data Governance*) | Tuần 2-4 sau phê duyệt | cao |
-| Kích hoạt Cầu dao ngắt tự động theo dõi tỷ lệ khiếu nại và hủy/giảm nợ (Thẻ 3) | Giám đốc Kiểm soát Tuân thủ và Khiếu nại (*Compliance & Dispute Controller*) | Tháng 2 sau phê duyệt | vừa |
+| Việc cần làm | Ai làm | Hạn | Đầu ra | Ưu tiên |
+| --- | --- | --- | --- | --- |
+| Phê duyệt và kích hoạt Cổng thẩm định pháp lý trước vận hành (Thẻ 1) trên hệ thống quản lý quy tắc tính trợ cấp | Giám đốc Điều hành Chương trình Tuân thủ Phúc lợi (Program Director, Welfare Compliance) | 30/09/2023 | Quyết định ban hành chính sách & cấu hình khóa phát hành tự động kèm `Rule Release Gate Log` | cao |
+| Thiết lập bộ lọc chặn xuất thông báo nợ từ dữ liệu thu nhập bình quân và bắt buộc xác minh thu nhập thực từng kỳ (Thẻ 2) | Trưởng quản trị Dữ liệu Phúc lợi (Head of Welfare Data Governance) | 31/10/2023 | Quy tắc kiểm định dữ liệu tự động hoạt động & nhật ký `Debt Calculation Audit Log` | cao |
+| Triển khai cầu dao ngắt tự động theo dõi tỷ lệ khiếu nại và hủy/giảm nợ sau phát hành (Thẻ 3) | Giám đốc Kiểm soát Tuân thủ và Khiếu nại (Compliance & Dispute Controller) | 30/11/2023 | Bảng giám sát tự động hằng tuần & cơ chế kích hoạt phiếu `P1 Circuit Breaker Ticket` | cao |
+| Rà soát toàn bộ 57 khuyến nghị của Ủy ban Hoàng gia và kiểm toán tuân thủ pháp lý các hệ thống tính trợ cấp tự động hiện hành | Giám đốc Điều hành Chương trình Tuân thủ Phúc lợi (Program Director, Welfare Compliance) | 31/12/2023 | Báo cáo đối chiếu 57 khuyến nghị & biên bản xác nhận tuân thủ của từng hệ thống tự động | vừa |
