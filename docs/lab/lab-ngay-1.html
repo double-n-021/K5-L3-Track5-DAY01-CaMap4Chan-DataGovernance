@@ -440,7 +440,7 @@ const DONG_TU_QD=/(quyết|phê duyệt|duyệt|dừng|đưa vào|chặn|ký|gia
 const LOI_CHUNG=/^\s*(lỗi kỹ thuật|lỗi con người|sai đơn vị|lỗi phần mềm|lỗi bảng tính)\s*\.?\s*$/iu;
 
 /* ---------------- trạng thái ---------------- */
-const KEY='ai20k-ngay1-lab-camap4chan-v2';
+const KEY='ai20k-ngay1-lab-camap4chan-v3';
 const blankCard=()=>({ten:'',dat:'',nguong:'',nguoiky:'',tudong:'',bangchung:'',ev:[],cp_dung:'',cp_lan:'',so_lan:'',xs:'',thiethai:'',donvi:'USD',giadinh:''});
 const blank=()=>({nhom:'',thanhvien:'',ca:'',tomtat:'',
   chuoi:[{tt:'',mota:'',ev:[]},{tt:'',mota:'',ev:[]},{tt:'',mota:'',ev:[]}],
@@ -449,38 +449,38 @@ const blank=()=>({nhom:'',thanhvien:'',ca:'',tomtat:'',
   the:[blankCard(),blankCard(),blankCard()]});
 const prefill=()=>({
   nhom:'CaMap4Chan',
-  thanhvien:'Bùi Đặng Nhật Nguyên, Nguyễn Hoàng Gia An, [Thành viên 3]',
+  thanhvien:'Bùi Đặng Nhật Nguyên, Nguyễn Hoàng Gia An, Từ Huy Bảo',
   ca:'mco',
   tomtat:'Tàu thăm dò Mars Climate Orbiter của NASA bị mất khi tiến vào quỹ đạo sao Hỏa ngày 23/9/1999 sau gần 5 tháng sai lệch quỹ đạo không được đưa vào quy trình xử lý bất thường chính thức.',
   chuoi:[
-    {tt:'co',mota:'Phần mềm mặt đất của nhà thầu xuất dữ liệu xung lực theo đơn vị Anh (lbf·s), trái với đặc tả giao tiếp yêu cầu hệ mét (N·s).',ev:['D1','D2']},
+    {tt:'co',mota:'Phần mềm mặt đất của nhà thầu xuất dữ liệu xung lực theo đơn vị Anh (lbf.s), trái với đặc tả giao tiếp yêu cầu hệ mét (N.s).',ev:['D1','D2']},
     {tt:'co',mota:'Các kỹ sư điều hướng nhận thấy sai lệch quỹ đạo từ tháng 4/1999 (nhiều tháng trước khi tàu mất ngày 23/9/1999) và trao đổi qua email.',ev:['D3','D4']},
     {tt:'khong',mota:'Vấn đề không được đưa vào quy trình xử lý bất thường chính thức nên không có quyết định chính thức nào được ban hành.',ev:['D5']}
   ],
-  quyetdinh:'Giám đốc quản lý sứ mệnh lẽ ra phải phê duyệt tuân thủ đặc tả giao tiếp (N·s) trước vận hành và ban hành quyết định chính thức kích hoạt quy trình xử lý bất thường/tạm dừng dùng dữ liệu nghi sai ngay từ tháng 4/1999 thay vì để trao đổi qua email.',
+  quyetdinh:'Giám đốc quản lý sứ mệnh lẽ ra phải phê duyệt tuân thủ đặc tả giao tiếp (N.s) trước vận hành và ban hành quyết định chính thức kích hoạt quy trình xử lý bất thường hoặc tạm dừng dùng dữ liệu nghi sai ngay từ tháng 4/1999 thay vì để trao đổi qua email.',
   qd_ev:['D5'],
   vai:'owner',
   chucdanh:'Giám đốc quản lý sứ mệnh Mars Climate Orbiter',
   vai_lydo:'Owner là người chịu trách nhiệm giải trình cao nhất khi dữ liệu điều hướng sai dẫn đến mất tàu, nắm thẩm quyền phê duyệt nghiệm thu đặc tả giao tiếp giữa NASA với nhà thầu và có quyền kích hoạt quy trình xử lý bất thường hoặc dừng dùng dữ liệu nghi sai.',
   vai_ev:['D2','D5'],
   kieu:'2',
-  dauhieu:'Đặc tả giao tiếp (N·s) và quy trình xử lý bất thường đều có nhưng không được cưỡng chế thực thi. Dấu hiệu đo được: (1) chênh lệch tỷ lệ ~4,45 lần giữa lbf·s và N·s; (2) sai lệch quỹ đạo tích lũy liên tục ~5 tháng (04/1999–23/9/1999) với email trao đổi nhưng 0 phiếu xử lý bất thường.',
+  dauhieu:'Đặc tả giao tiếp (N.s) và quy trình xử lý bất thường đều có nhưng không được cưỡng chế thực thi. Dấu hiệu đo được: (1) chênh lệch tỷ lệ ~4,45 lần giữa lbf.s và N.s; (2) sai lệch quỹ đạo tích lũy liên tục ~5 tháng (04/1999-23/9/1999) với email trao đổi nhưng 0 phiếu xử lý bất thường.',
   chiphi:[
-    {khoan:'Mất toàn bộ tàu MCO ngày 23/9/1999 (thiệt hại trực tiếp)',loai:'truc-tiep',so:'125–330 triệu USD',nguon:'D6 · Ước đoán cận dưới chi phí chế tạo tàu (~125 triệu USD) đến tổng chương trình MCO + Mars Polar Lander (~327,6 triệu USD theo công bố NASA)',ev:['D6']},
-    {khoan:'Điều tra sự cố NASA MIB (~7 tuần) và rà soát phần mềm/quy trình',loai:'lam-lai',so:'0,3–1 triệu USD (2.000–5.000 giờ-người)',nguon:'D7 · Giả định: ban điều tra 8–12 người × 7 tuần × 40 giờ + kỹ sư rà soát, đơn giá 150–200 USD/giờ',ev:['D7']},
-    {khoan:'Mất dữ liệu khí hậu sao Hỏa và trạm chuyển tiếp Mars Polar Lander',loai:'co-hoi',so:'khoảng 1 năm sao Hỏa (≈687 ngày Trái Đất)',nguon:'D6 · Giả định theo kế hoạch nhiệm vụ công bố của NASA; ghi theo thời gian, không quy đổi ra tiền',ev:['D6']}
+    {khoan:'Mất toàn bộ tàu MCO ngày 23/9/1999 (thiệt hại trực tiếp)',loai:'truc-tiep',so:'125-330 triệu USD',nguon:'D6: Ước đoán cận dưới chi phí chế tạo tàu (~125 triệu USD) đến tổng chương trình MCO + Mars Polar Lander (~327,6 triệu USD theo công bố NASA)',ev:['D6']},
+    {khoan:'Điều tra sự cố NASA MIB (~7 tuần) và rà soát phần mềm/quy trình',loai:'lam-lai',so:'0,3-1 triệu USD (2.000-5.000 giờ-người)',nguon:'D7: Giả định ban điều tra 8-12 người x 7 tuần x 40 giờ + kỹ sư rà soát, đơn giá 150-200 USD/giờ',ev:['D7']},
+    {khoan:'Mất dữ liệu khí hậu sao Hỏa và trạm chuyển tiếp Mars Polar Lander',loai:'co-hoi',so:'khoảng 1 năm sao Hỏa (~687 ngày Trái Đất)',nguon:'D6: Giả định theo kế hoạch nhiệm vụ công bố của NASA; ghi theo thời gian, không quy đổi ra tiền',ev:['D6']}
   ],
   the:[
     {
       ten:'Cổng kiểm định đơn vị dữ liệu giao diện tự động (Interface Unit Schema Gate)',
       dat:'Điểm hai hệ thống trao đổi số liệu',
-      nguong:'100% tệp Small Forces xuất sang hệ thống điều hướng phải khai báo metadata đơn vị N·s (hệ mét) và giá trị nằm trong biên vật lý chuẩn; thiếu hoặc khác N·s thì hệ thống tự động từ chối (REJECT) và chặn nạp.',
+      nguong:'100% tệp Small Forces xuất sang hệ thống điều hướng phải khai báo metadata đơn vị N.s (hệ mét) và giá trị nằm trong biên vật lý chuẩn; thiếu hoặc khác N.s thì hệ thống tự động từ chối (REJECT) và chặn nạp.',
       nguoiky:'Trưởng kỹ sư giao diện hệ thống sứ mệnh',
       tudong:'Tích hợp bộ kiểm tra schema/đơn vị (automated validator + contract test trong CI/CD) tại cổng trao đổi dữ liệu; mỗi lần truyền tệp hoặc cập nhật phần mềm sẽ tự động kiểm tra, chặn tệp sai và mở Anomaly Ticket.',
       bangchung:'Nhật ký validation_log có dấu thời gian (mã tệp, phiên bản phần mềm, đơn vị đo, PASS/REJECT), bản ghi ký duyệt điện tử đặc tả giao diện và mã Anomaly Ticket.',
       ev:['D1','D2'],
       cp_dung:'50000',cp_lan:'20',so_lan:'365',xs:'1',thiethai:'125000000',donvi:'USD',
-      giadinh:'Chi phí dựng 2 kỹ sư trong 1–2 tháng; chạy 365 lần/năm; thiệt hại cận dưới ~125 triệu USD chi phí tàu (D6); xác suất 1%/năm là ước đoán của nhóm.'
+      giadinh:'Chi phí dựng 2 kỹ sư trong 1-2 tháng; chạy 365 lần/năm; thiệt hại cận dưới ~125 triệu USD chi phí tàu (D6); xác suất 1%/năm là ước đoán của nhóm.'
     },
     {
       ten:'Ngưỡng kích hoạt phiếu bất thường quỹ đạo tự động (Mandatory Anomaly Escalation Gate)',
@@ -491,12 +491,12 @@ const prefill=()=>({
       bangchung:'Mã P1 Anomaly Ticket có dấu thời gian mở/đóng, nhật ký cảnh báo tự động, báo cáo xác minh nguyên nhân gốc đính kèm và chữ ký điện tử đóng phiếu của Giám đốc quản lý sứ mệnh.',
       ev:['D3','D4','D5'],
       cp_dung:'35000',cp_lan:'50',so_lan:'120',xs:'1',thiethai:'125000000',donvi:'USD',
-      giadinh:'Chi phí dựng rule cảnh báo & tích hợp ticketing ~35.000 USD; 120 chu kỳ đo/năm (~50 USD/lần rà soát); thiệt hại cận dưới 125 triệu USD (D6); xác suất 1%/năm là ước đoán của nhóm.'
+      giadinh:'Chi phí dựng rule cảnh báo và tích hợp ticketing ~35.000 USD; 120 chu kỳ đo/năm (~50 USD/lần rà soát); thiệt hại cận dưới 125 triệu USD (D6); xác suất 1%/năm là ước đoán của nhóm.'
     },
     {
       ten:'Cổng kiểm thử tích hợp đầu-cuối và ký duyệt đặc tả trước phát hành (End-to-End Interface Release Gate)',
       dat:'Tạo hoặc thu thập dữ liệu',
-      nguong:'Trước khi đưa bản phần mềm mặt đất của nhà thầu vào vận hành chính thức, 100% bộ golden test vectors hệ mét (N·s) phải khớp kết quả với hệ thống điều hướng trong sai số <= 0,1% và đủ chữ ký nghiệm thu; sai số > 0,1% hoặc thiếu chữ ký sẽ chặn triển khai.',
+      nguong:'Trước khi đưa bản phần mềm mặt đất của nhà thầu vào vận hành chính thức, 100% bộ golden test vectors hệ mét (N.s) phải khớp kết quả với hệ thống điều hướng trong sai số <= 0,1% và đủ chữ ký nghiệm thu; sai số > 0,1% hoặc thiếu chữ ký sẽ chặn triển khai.',
       nguoiky:'Giám đốc đảm bảo chất lượng sứ mệnh',
       tudong:'Pipeline CI/CD Release Gate tự động chạy bộ dữ liệu kiểm thử chuẩn đầu-cuối từ phần mềm nhà thầu qua bộ đọc điều hướng NASA mỗi lần build phát hành; tự động khóa deploy nếu sai số > 0,1% hoặc chưa có chữ ký số phê duyệt.',
       bangchung:'Báo cáo CI/CD (test_report.json kèm checksum bản build và sai số), danh sách golden test vectors hệ mét và bản ghi ký duyệt phát hành điện tử (Release Sign-off Log).',
