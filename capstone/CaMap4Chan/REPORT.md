@@ -3,7 +3,7 @@
 Báo cáo mổ xẻ sự cố của nhóm **CaMap4Chan**. Mỗi kết luận trỏ tới một chi tiết có ngày hoặc nguồn trong hồ sơ. Chấm theo [`Rubric.md`](../../Rubric.md).
 
 - **Nhóm:** CaMap4Chan
-- **Thành viên:** [Thành viên 1], [Thành viên 2], [Thành viên 3]
+- **Thành viên:** [Thành viên 1], Nguyễn Hoàng Gia An, [Thành viên 3]
 - **Ca được giao:** Ca 1 · Mars Climate Orbiter (NASA, 1999)
 
 > [!TIP]
