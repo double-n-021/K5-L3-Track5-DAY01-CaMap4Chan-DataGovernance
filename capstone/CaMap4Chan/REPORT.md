@@ -92,3 +92,75 @@ Nhóm đề cử **Thẻ 1: Cổng kiểm định đơn vị dữ liệu giao di
 | Triển khai Cổng kiểm định đơn vị dữ liệu giao diện `N.s` tự động (Thẻ 1) | Trưởng kỹ sư giao diện hệ thống sứ mệnh | Tuần 1-2 sau phê duyệt | cao |
 | Thiết lập quy tắc ngưỡng 3 sigma và tích hợp mở `P1 Anomaly Ticket` tự động (Thẻ 2) | Giám đốc quản lý sứ mệnh Mars Climate Orbiter | Tuần 2-4 sau phê duyệt | cao |
 | Xây dựng bộ *golden test vectors* và cổng CI/CD Release Gate liên tổ chức (Thẻ 3) | Giám đốc đảm bảo chất lượng sứ mệnh | Tháng 2 sau phê duyệt | vừa |
+
+---
+
+# Phần 2 · Ca 2: London Whale (JPMorgan Chase, 2012)
+
+## Dòng thời gian sự cố
+
+| Ngày | Sự kiện | Ai thấy hoặc làm | Nguồn |
+| --- | --- | --- | --- |
+| Hồ sơ rút gọn không nêu ngày cụ thể | Mô hình đo rủi ro (VaR) mới được phê duyệt kèm điều kiện bắt buộc phải xây cơ sở dữ liệu nạp tự động. | Bộ phận/cấp phê duyệt mô hình rủi ro ban hành quyết định duyệt có điều kiện (hồ sơ rút gọn không nêu đích danh). | `docs/ho-so-ca/london-whale.md` dòng 3; `docs/lab/lab-ngay-1.html` D2 |
+| Hồ sơ rút gọn không nêu ngày cụ thể | Mô hình VaR mới được đưa vào sử dụng thực tế khi cơ sở dữ liệu nạp tự động vẫn chưa hoàn tất. | Bộ phận vận hành/giao dịch đưa mô hình vào chạy khi điều kiện chưa xong (hồ sơ rút gọn không nêu đích danh). | `docs/ho-so-ca/london-whale.md` dòng 3; `docs/lab/lab-ngay-1.html` D3 |
+| Hồ sơ rút gọn không nêu ngày cụ thể | Dữ liệu được nhập tay vào bảng tính có lỗi công thức, khiến mức rủi ro hiển thị thấp hơn thực tế. | Nhân sự vận hành nhập liệu thủ công vào bảng tính lỗi công thức (hồ sơ rút gọn không nêu ai thấy lỗi trước). | `docs/ho-so-ca/london-whale.md` dòng 3; `docs/lab/lab-ngay-1.html` D4, D5 |
+| Năm 2012 – 15/3/2013 | JPMorgan Chase lỗ giao dịch ít nhất 6,2 tỷ USD (2012); Tiểu ban Điều tra Thường trực Thượng viện Mỹ công bố báo cáo và điều trần (15/3/2013). | JPMorgan Chase gánh khoản lỗ; Tiểu ban Điều tra Thường trực Thượng viện Mỹ công bố hồ sơ S. Hrg. 113-96. | `docs/ho-so-ca/london-whale.md` dòng 3, 5, 7; `docs/lab/lab-ngay-1.html` D1, D6 |
+
+* **Độ trễ phát hiện:** Không tính được số ngày chính xác vì hồ sơ rút gọn (`D2–D5`) không ghi ngày cụ thể của các mốc phê duyệt, đưa mô hình vào dùng và nhập tay dữ liệu; chỉ xác định được độ trễ kéo dài từ lúc vận hành sai quy trình trong năm 2012 đến khi khoản lỗ ít nhất 6,2 tỷ USD bộc lộ và báo cáo điều trần công bố ngày 15/3/2013 (`docs/ho-so-ca/london-whale.md` dòng 3, 5; `docs/lab/lab-ngay-1.html` D1–D6).
+
+## Phần A · Phiếu mổ xẻ (Câu 1–4)
+
+| # | Câu hỏi | Bài video | Trả lời | Bằng chứng |
+| --- | --- | --- | --- | --- |
+| 1 | Tóm tắt sự cố trong một câu | | Năm 2012, JPMorgan Chase lỗ giao dịch ít nhất 6,2 tỷ USD sau khi đưa mô hình đo rủi ro mới vào dùng khi điều kiện cơ sở dữ liệu nạp tự động chưa xong, làm mức rủi ro hiện ra thấp hơn thực tế. | `docs/ho-so-ca/london-whale.md` dòng 3; `docs/lab/lab-ngay-1.html` D1–D5 |
+| 2 | Lỗi gì tồn tại? | 3 | Tồn tại hai lỗ hổng: (1) về quy trình, mô hình VaR mới được đưa vào dùng khi điều kiện phê duyệt bắt buộc là cơ sở dữ liệu nạp tự động chưa hoàn tất; (2) về hệ thống và dữ liệu, dữ liệu được nhập tay vào bảng tính có lỗi công thức khiến mức rủi ro hiển thị thấp hơn thực tế. | `docs/ho-so-ca/london-whale.md` dòng 3; `docs/lab/lab-ngay-1.html` D2, D3, D4, D5 |
+| 3 | Ai đã thấy, khi nào? Trỏ tới chi tiết trong hồ sơ | 3 | Chưa rõ — hồ sơ rút gọn chỉ ghi nhận việc đưa mô hình vào dùng khi điều kiện chưa xong và việc nhập tay dữ liệu vào bảng tính lỗi công thức, không nêu đích danh cá nhân hay bộ phận nào đã phát hiện lỗi công thức hoặc biết điều kiện chưa hoàn tất trước sự cố. | `docs/ho-so-ca/london-whale.md` dòng 3; `docs/lab/lab-ngay-1.html` D2, D3, D4, D5 |
+| 4 | Quyết định nào đã không được ra? | 3 | Quyết định chặn (không cho phép) đưa mô hình đo rủi ro (VaR) mới vào sử dụng chính thức và yêu cầu tiếp tục duy trì mô hình cũ khi điều kiện phê duyệt bắt buộc là cơ sở dữ liệu nạp tự động chưa hoàn tất — chuỗi đứt ở bước 3. | `docs/ho-so-ca/london-whale.md` dòng 3; `docs/lab/lab-ngay-1.html` D2, D3 |
+
+### Thẻ 1
+
+| Mục | Gợi ý | Nội dung |
+| --- | --- | --- |
+| Tên kiểm soát | Một dòng | Cổng khóa triển khai mô hình có điều kiện chưa nghiệm thu (Conditional Model Release Gate) |
+| Đặt ở đâu | Bước của vòng đời dữ liệu, hoặc điểm kiểm soát AI | AI: phê duyệt mô hình |
+| Ngưỡng hoặc điều kiện | Cụ thể, kiểm tra được | 100% điều kiện phê duyệt bắt buộc (cơ sở dữ liệu nạp tự động hoàn tất kiểm thử nghiệm thu) phải đạt trạng thái PASSED; còn từ 1 điều kiện ở trạng thái OPEN, hệ thống chặn hoàn toàn quyền đưa mô hình vào sử dụng chính thức (`D2`, `D3`). |
+| Người ký | Đúng một người, ghi chức danh | Giám đốc Quản trị Rủi ro (Chief Risk Officer) |
+| Tự động thế nào | Chạy trong hệ thống, không bằng cuộc họp | Hệ thống quản trị vòng đời mô hình (Model Registry / CI-CD Gate) tự động kiểm tra trạng thái các điều kiện ràng buộc trong cơ sở dữ liệu quản trị và tự động khóa quyền triển khai lên môi trường thật nếu thiếu cờ PASSED và chữ ký số. |
+| Bằng chứng để lại | Log, bản ghi phê duyệt, phiếu | Nhật ký Model Release Gate Log có dấu thời gian (mã mô hình, danh sách điều kiện, trạng thái PASS/BLOCK), biên bản nghiệm thu cơ sở dữ liệu và chữ ký số phê duyệt của Giám đốc Quản trị Rủi ro. |
+| Đáng làm không | So chi phí × số lần chạy với xác suất × thiệt hại; ghi giả định | Vế chi phí 100.000 USD < vế rủi ro 310.000.000 USD: đáng làm. Giả định: thiệt hại tối thiểu 6,2 tỷ USD lấy từ `docs/ho-so-ca/london-whale.md` dòng 3 (`D1`); chi phí dựng cổng kiểm soát ~100.000 USD; chi phí chạy là 0 USD/lần (cho 20 đợt phát hành mô hình/năm) do hệ thống tự động kiểm tra cờ trạng thái nên chi phí biên mỗi lần chạy bằng 0 và đã nằm trong hạ tầng cũng như công duyệt định kỳ; xác suất sự cố 5%/năm là ước đoán của nhóm. Kiểm tra nhạy cảm ở mức xác suất bảo thủ 0,1%/năm: vế rủi ro = 0,1% × 6,2 tỷ USD = 6.200.000 USD/năm > 100.000 USD/năm, kiểm soát vẫn hoàn toàn đáng làm. |
+
+## Tóm tắt lãnh đạo & Đề xuất
+
+Sự cố London Whale năm 2012 xảy ra do thiếu quyết định chặn đưa mô hình đo rủi ro (VaR) mới vào sử dụng khi điều kiện cơ sở dữ liệu nạp tự động chưa hoàn tất, buộc nhân sự nhập tay vào bảng tính lỗi công thức và làm sai lệch mức rủi ro thực tế. Hậu quả khiến JPMorgan Chase chịu khoản lỗ giao dịch trực tiếp ít nhất 6,2 tỷ USD, trong khi chi phí dựng cổng kiểm soát ngăn chặn ngay từ khâu phê duyệt chỉ tốn khoảng 100.000 USD/năm. Đề nghị Giám đốc Quản trị Rủi ro (Chief Risk Officer) phê duyệt và kích hoạt Thẻ kiểm soát 1 (Cổng khóa triển khai mô hình có điều kiện chưa nghiệm thu) trước ngày 30/06/2013 để chấm dứt tình trạng vận hành mô hình chưa đủ điều kiện.
+
+### Việc cần làm
+
+| Việc cần làm | Ai làm | Hạn | Đầu ra |
+| --- | --- | --- | --- |
+| Phê duyệt và kích hoạt Cổng khóa triển khai mô hình có điều kiện (Thẻ 1) trên hệ thống Model Registry | Giám đốc Quản trị Rủi ro (Chief Risk Officer) | 30/06/2013 | Quyết định ban hành chính sách & cấu hình khóa triển khai tự động kèm `Model Release Gate Log` |
+| Hoàn thiện cơ sở dữ liệu nạp tự động, khóa tính năng tải bảng tính nhập tay và bật cổng kiểm định dữ liệu (Thẻ 2) | Trưởng quản trị Dữ liệu Rủi ro (Head of Risk Data Governance) | 31/07/2013 | Cơ sở dữ liệu nạp tự động vận hành chính thức & nhật ký đối soát `ETL Ingestion & DQ Log` |
+| Thiết lập cảnh báo tự động biến động bất thường VaR và cơ chế đóng băng hạn mức giao dịch (Thẻ 3) | Giám đốc Kiểm soát Rủi ro Thị trường (Market Risk Controller) | 15/08/2013 | Quy tắc giám sát tự động hoạt động hằng ngày & báo cáo `Backtesting & Variance Log` |
+| Rà soát toàn bộ các mô hình rủi ro đang vận hành có điều kiện kèm theo và dừng các mô hình chưa đạt điều kiện | Giám đốc Quản trị Rủi ro (Chief Risk Officer) | 31/08/2013 | Danh mục kiểm kê trạng thái điều kiện mô hình & biên bản xử lý các mô hình chưa đạt chuẩn |
+
+---
+
+# Phần 3 · Ca 3: Robodebt (Úc, 2015–2019)
+
+## Phần A · Phiếu mổ xẻ (Câu 5–6)
+
+| # | Câu hỏi | Bài video | Trả lời | Bằng chứng |
+| --- | --- | --- | --- | --- |
+| 5 | Vai trò nào lẽ ra phải ra quyết định đó: owner, steward, custodian hay consumer? | 2 | Owner: Giám đốc Điều hành Chương trình Tuân thủ Phúc lợi (Program Director, Welfare Compliance) — Đây là người chịu trách nhiệm giải trình cao nhất về tính hợp pháp và chính xác của cơ chế thu hồi nợ trợ cấp, nắm thẩm quyền phê duyệt hoặc ban hành quyết định chặn đưa hệ thống tính nợ tự động vào vận hành khi thuật toán chưa tuân thủ luật tính theo thu nhập thực của từng kỳ. | `docs/ho-so-ca/robodebt.md` dòng 3; `docs/lab/lab-ngay-1.html` D2, D3, D4 |
+| 6 | Gần với kiểu hỏng nào trong 5 kiểu? Dấu hiệu nào lẽ ra đo được từ trước? | 4 | Kiểu 2 · Chính sách không ai thực thi — Quy định pháp luật bắt buộc tính nợ theo thu nhập thực của từng kỳ đã tồn tại rõ ràng, nhưng không có cơ chế kiểm soát cưỡng chế tuân thủ khi triển khai và vận hành hệ thống tự động. Dấu hiệu đo được từ trước: phương thức tính trên hồ sơ xuất nợ sử dụng "thu nhập trung bình năm" thay vì "thu nhập thực từng kỳ" và trạng thái thẩm định tuân thủ pháp lý của công thức ghi nhận "Chưa đạt / Không khớp quy định luật" ngay trước khi kích hoạt hệ thống giai đoạn 2015–2019. | `docs/ho-so-ca/robodebt.md` dòng 1, 3; `docs/lab/lab-ngay-1.html` D1–D4 |
+
+### Thẻ 2
+
+| Mục | Gợi ý | Nội dung |
+| --- | --- | --- |
+| Tên kiểm soát | Một dòng | Bộ lọc chặn xuất thông báo nợ từ dữ liệu thu nhập bình quân (Period-Actual Income Verification Gate) |
+| Đặt ở đâu | Bước của vòng đời dữ liệu, hoặc điểm kiểm soát AI | Dùng dữ liệu |
+| Ngưỡng hoặc điều kiện | Cụ thể, kiểm tra được | 100% hồ sơ tính nợ trợ cấp phải sử dụng dữ liệu thu nhập thực của từng kỳ (`ACTUAL_PERIOD`) có đầy đủ chứng từ theo kỳ lương; bất kỳ hồ sơ nào sử dụng dữ liệu thu nhập trung bình năm (`AVERAGED`) hoặc thiếu dữ liệu thu nhập thực từng kỳ đều bị tự động từ chối (REJECT) và chặn phát hành thông báo nợ (`D2`, `D3`). |
+| Người ký | Đúng một người, ghi chức danh | Trưởng quản trị Dữ liệu Phúc lợi (Head of Welfare Data Governance) |
+| Tự động thế nào | Chạy trong hệ thống, không bằng cuộc họp | Bộ kiểm định quy tắc dữ liệu tự động chạy trước mỗi đợt phát hành thông báo nợ; tự động tách và khóa các hồ sơ dùng phương pháp chia bình quân thu nhập, chặn lệnh gửi thông báo thu hồi nợ tự động tới người dân. |
+| Bằng chứng để lại | Log, bản ghi phê duyệt, phiếu | Nhật ký `Debt Calculation Audit Log` hằng ngày (mã hồ sơ, loại dữ liệu thu nhập đầu vào `ACTUAL_PERIOD` hoặc `AVERAGED`, kết quả `PASS/REJECT`, dấu thời gian) và phiếu ngoại lệ tự động chuyển thẩm định viên xử lý thủ công. |
+| Đáng làm không | So chi phí × số lần chạy với xác suất × thiệt hại; ghi giả định | Vế chi phí 425.000 AUD < vế rủi ro 87.550.000 AUD: đáng làm. Giả định: thiệt hại 1,751 tỷ AUD lấy từ `docs/ho-so-ca/robodebt.md` dòng 5 (`D5`); chi phí dựng bộ lọc kiểm định ~400.000 AUD, vận hành ~100 AUD/ngày × 250 ngày làm việc/năm; xác suất sự cố 5%/năm là ước đoán của nhóm. Kiểm tra nhạy cảm ở mức xác suất bảo thủ 0,1%/năm: vế rủi ro = 0,1% × 1,751 tỷ AUD = 1.751.000 AUD/năm > 425.000 AUD/năm, kiểm soát vẫn đáng làm. |
