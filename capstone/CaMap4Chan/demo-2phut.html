@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaMap4Chan · Demo 2 Phút · Mars Climate Orbiter (Thẻ 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070B16;
+  --bg2:#0D1426;
+  --card:rgba(16,24,44,.82);
+  --card-solid:#10182C;
+  --border:rgba(148,163,184,.16);
+  --text:#F1F5F9;
+  --muted:#94A3B8;
+  --cyan:#22D3EE;
+  --cyan-soft:rgba(34,211,238,.12);
+  --emerald:#10B981;
+  --emerald-soft:rgba(16,185,129,.14);
+  --mars:#F97316;
+  --red:#EF4444;
+  --red-soft:rgba(239,68,68,.14);
+  --amber:#F59E0B;
+  --amber-soft:rgba(245,158,11,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* Animated orbital & grid backdrop */
+.backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(900px 520px at 86% 14%, rgba(249,115,22,.13), transparent 62%),
+    radial-gradient(820px 560px at 12% 85%, rgba(34,211,238,.12), transparent 60%),
+    linear-gradient(180deg, #060A14 0%, #0A1124 100%);
+}
+.grid-overlay{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(148,163,184,.04) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.04) 1px, transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(ellipse at center, black 35%, transparent 85%);
+}
+.orbit{position:absolute;border-radius:50%;border:1px dashed rgba(34,211,238,.14);animation:spin linear infinite}
+.orbit.o1{width:760px;height:760px;right:-240px;top:-260px;animation-duration:90s}
+.orbit.o2{width:540px;height:540px;right:-130px;top:-150px;border-color:rgba(249,115,22,.16);animation-duration:58s;animation-direction:reverse}
+.mars-planet{position:absolute;right:56px;top:44px;width:96px;height:96px;border-radius:50%;
+  background:radial-gradient(circle at 32% 32%, #FB923C, #C2410C 58%, #431407 100%);
+  box-shadow:0 0 60px rgba(249,115,22,.28), inset -16px -12px 26px rgba(0,0,0,.55);
+  opacity:.78;
+}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* App shell */
+.shell{position:relative;z-index:1;display:flex;flex-direction:column;height:100vh;padding:16px 28px 18px;gap:14px;max-width:1420px;margin:0 auto}
+
+/* Top HUD */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;
+  background:rgba(13,20,38,.82);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:14px;flex-shrink:0;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex-shrink:0}
+.pulse-dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+.brand-txt{font-family:'Space Grotesk','Be Vietnam Pro',sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.01em;white-space:nowrap}
+.brand-sub{font-size:11.5px;color:var(--cyan);padding:3px 8px;border-radius:999px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);white-space:nowrap}
+
+.nav-pills{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;flex-shrink:0}
+.nav-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:9px;border:1px solid transparent;background:transparent;
+  color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:.2s ease;white-space:nowrap}
+.nav-pill:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-pill.active{color:#06121E;background:linear-gradient(135deg,#22D3EE,#38BDF8);box-shadow:0 4px 18px rgba(34,211,238,.28)}
+.nav-pill .k{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.75}
+
+.hud-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.timer-box{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:9px;background:rgba(255,255,255,.04);border:1px solid var(--border);flex-shrink:0}
+.timer-val{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:var(--cyan);min-width:44px;text-align:center;white-space:nowrap}
+.timer-val.warn{color:var(--amber)}
+.timer-val.over{color:var(--red)}
+.btn-icon{padding:5px 9px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text);
+  font:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn-icon:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.28)}
+.btn-icon.on{background:var(--cyan-soft);color:var(--cyan);border-color:rgba(34,211,238,.45)}
+
+/* Stage & Slides */
+.stage{position:relative;flex:1;min-height:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;padding:22px 26px;
+  background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:20px;
+  opacity:0;transform:translateY(14px) scale(.99);pointer-events:none;transition:opacity .36s cubic-bezier(.22,1,.36,1),transform .36s cubic-bezier(.22,1,.36,1);overflow-y:auto}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+
+.slide-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;border-bottom:1px solid var(--border);padding-bottom:12px;flex-shrink:0}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
+h1.title{font-family:'Space Grotesk','Be Vietnam Pro',sans-serif;font-size:clamp(22px,2.3vw,30px);font-weight:700;line-height:1.18}
+.time-chip{font-family:'JetBrains Mono',monospace;font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+
+/* Slide 1 */
+.hero-quote{padding:14px 18px;border-radius:14px;background:linear-gradient(135deg, rgba(249,115,22,.12), rgba(239,68,68,.08));
+  border:1px solid rgba(249,115,22,.32);font-size:clamp(15px,1.35vw,18px);line-height:1.52;font-weight:500}
+.hero-quote strong{color:#FDBA74}
+
+.chain-grid{display:grid;grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr;align-items:stretch;gap:6px;flex-shrink:0}
+.step-card{padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--border);display:flex;flex-direction:column;gap:6px;
+  opacity:0;transform:translateY(10px);transition:.4s ease}
+.slide.active .step-card{opacity:1;transform:none}
+.slide.active .step-card:nth-child(1){transition-delay:.06s}
+.slide.active .step-card:nth-child(3){transition-delay:.16s}
+.slide.active .step-card:nth-child(5){transition-delay:.26s}
+.slide.active .step-card:nth-child(7){transition-delay:.36s}
+.step-card.ok{border-color:rgba(16,185,129,.35);background:linear-gradient(180deg, rgba(16,185,129,.08), rgba(16,185,129,.02))}
+.step-card.broken{border-color:rgba(239,68,68,.58);background:linear-gradient(180deg, rgba(239,68,68,.16), rgba(239,68,68,.04));box-shadow:0 0 28px rgba(239,68,68,.16)}
+.step-card.loss{border-color:rgba(249,115,22,.45);background:linear-gradient(180deg, rgba(249,115,22,.12), rgba(249,115,22,.02))}
+.step-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.step-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.badge{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.badge.yes{background:var(--emerald-soft);color:#6EE7B7}
+.badge.no{background:var(--red-soft);color:#FCA5A5}
+.badge.mars{background:rgba(249,115,22,.2);color:#FDBA74}
+.step-title{font-weight:700;font-size:14.5px}
+.step-desc{font-size:13px;line-height:1.45;color:#CBD5E1}
+.ev-tag{display:inline-block;margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);background:var(--cyan-soft);padding:2px 7px;border-radius:6px;width:fit-content}
+.chain-arrow{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px;font-weight:700}
+
+.two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;flex:1;min-height:0}
+.panel{padding:15px 18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+.panel.accent-cyan{border-color:rgba(34,211,238,.32);background:linear-gradient(180deg, rgba(34,211,238,.08), rgba(255,255,255,.02))}
+.panel.accent-red{border-color:rgba(239,68,68,.35);background:linear-gradient(180deg, rgba(239,68,68,.09), rgba(255,255,255,.02))}
+.panel h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.panel p,.panel li{font-size:13.5px;line-height:1.5;color:#CBD5E1}
+.panel ul{padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.role-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.role-chip{font-size:12px;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted)}
+.role-chip b{color:var(--text)}
+
+/* Slide 2: Card 1 + Live Gate Simulator */
+.card-header-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.criteria-pills{display:flex;flex-wrap:wrap;gap:6px}
+.cpill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--emerald-soft);color:#6EE7B7;border:1px solid rgba(16,185,129,.35)}
+
+.sim-box{padding:14px 18px;border-radius:16px;background:rgba(8,13,26,.85);border:1px solid rgba(34,211,238,.28);display:flex;flex-direction:column;gap:12px}
+.sim-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sim-title{font-size:13.5px;font-weight:700;color:var(--cyan);display:flex;align-items:center;gap:8px}
+.sim-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg-btn{padding:6px 11px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:.18s}
+.seg-btn.sel-bad{background:var(--red-soft);color:#FCA5A5;border-color:rgba(239,68,68,.5)}
+.seg-btn.sel-good{background:var(--emerald-soft);color:#6EE7B7;border-color:rgba(16,185,129,.5)}
+
+.pipeline{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:14px;position:relative;padding:6px 0}
+.node{padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);text-align:center;position:relative;z-index:2}
+.node small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.node b{font-size:13.5px}
+.node.gate{border-width:2px;border-color:var(--cyan);background:rgba(34,211,238,.08);transition:.3s ease}
+.node.gate.reject{border-color:var(--red);background:rgba(239,68,68,.14);box-shadow:0 0 26px rgba(239,68,68,.28)}
+.node.gate.pass{border-color:var(--emerald);background:rgba(16,185,129,.14);box-shadow:0 0 26px rgba(16,185,129,.25)}
+.node.dest.blocked{opacity:.55;border-style:dashed}
+.node.dest.accepted{border-color:rgba(16,185,129,.5)}
+
+.sim-log{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 13px;border-radius:10px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(255,255,255,.03);border:1px solid var(--border)}
+.sim-log.reject{border-color:rgba(239,68,68,.45);color:#FECACA;background:rgba(239,68,68,.09)}
+.sim-log.pass{border-color:rgba(16,185,129,.45);color:#A7F3D0;background:rgba(16,185,129,.09)}
+
+.four-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
+.c-item{padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--border);display:flex;flex-direction:column;gap:5px}
+.c-item .lbl{font-family:'JetBrains Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan)}
+.c-item .val{font-size:13.5px;line-height:1.5;color:#E2E8F0}
+.c-item .val strong{color:#fff}
+
+/* Slide 3: Why Card 1 + Cost Math */
+.cost-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;flex:1;min-height:0}
+.bar-card{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--border);display:flex;flex-direction:column;gap:14px}
+.metric-row{display:flex;flex-direction:column;gap:6px}
+.metric-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px}
+.metric-head b{font-family:'JetBrains Mono',monospace;font-size:16px}
+.track{height:14px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;border:1px solid var(--border)}
+.fill{height:100%;border-radius:999px;width:0;transition:width .9s cubic-bezier(.22,1,.36,1)}
+.slide.active .fill.cost{width:6.5%;min-width:16px;background:linear-gradient(90deg,#22D3EE,#10B981)}
+.slide.active .fill.risk{width:100%;background:linear-gradient(90deg,#F97316,#EF4444)}
+
+.big-ratio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto}
+.kpi{padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);text-align:center}
+.kpi b{display:block;font-family:'Space Grotesk','JetBrains Mono',sans-serif;font-size:21px;color:var(--emerald)}
+.kpi span{font-size:12px;color:var(--muted)}
+
+/* Slide 4: Q&A */
+.qa-list{display:flex;flex-direction:column;gap:12px}
+.qa-item{border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.03);overflow:hidden}
+.qa-q{width:100%;text-align:left;padding:14px 18px;background:transparent;border:0;color:var(--text);font:inherit;font-size:15px;font-weight:700;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qa-q:hover{background:rgba(255,255,255,.04)}
+.qa-a{padding:0 18px 15px;font-size:14px;line-height:1.58;color:#CBD5E1;border-top:1px solid rgba(148,163,184,.1);padding-top:12px}
+
+/* Bottom controls & Script Drawer */
+.footer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted);flex-shrink:0}
+.kbd{font-family:'JetBrains Mono',monospace;font-size:11px;padding:2px 6px;border-radius:5px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text)}
+
+.drawer{position:fixed;right:24px;bottom:56px;width:min(460px,calc(100vw - 48px));max-height:68vh;z-index:20;
+  background:rgba(10,16,32,.96);backdrop-filter:blur(18px);border:1px solid rgba(34,211,238,.4);border-radius:16px;
+  box-shadow:0 20px 60px rgba(0,0,0,.65);display:none;flex-direction:column;overflow:hidden}
+.drawer.open{display:flex}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(34,211,238,.08)}
+.drawer-head b{font-size:13.5px;color:var(--cyan)}
+.drawer-body{padding:14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;font-size:13.5px;line-height:1.6;color:#E2E8F0}
+.cue{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);border-left:3px solid var(--cyan)}
+.cue small{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);margin-bottom:4px}
+
+@media (max-width:960px){
+  html,body{overflow:auto}
+  .shell{height:auto;min-height:100vh}
+  .stage{min-height:620px}
+  .chain-grid,.two-col,.four-grid,.cost-grid,.pipeline,.big-ratio{grid-template-columns:1fr}
+  .chain-arrow{transform:rotate(90deg);padding:2px 0}
+}
+</style>
+</head>
+<body>
+<div class="backdrop">
+  <div class="grid-overlay"></div>
+  <div class="orbit o1"></div>
+  <div class="orbit o2"></div>
+  <div class="mars-planet"></div>
+</div>
+
+<div class="shell">
+  <!-- HUD -->
+  <header class="hud">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <span class="brand-txt">CaMap4Chan · MCO 1999</span>
+      <span class="brand-sub">Thẻ #1</span>
+    </div>
+
+    <nav class="nav-pills" aria-label="Điều hướng slide">
+      <button class="nav-pill active" data-go="0"><span class="k">1</span> Sự cố &amp; Quyết định</button>
+      <button class="nav-pill" data-go="1"><span class="k">2</span> Thẻ kiểm soát #1</button>
+      <button class="nav-pill" data-go="2"><span class="k">3</span> Chặn ở đâu &amp; Chi phí</button>
+      <button class="nav-pill" data-go="3"><span class="k">4</span> Q&amp;A</button>
+    </nav>
+
+    <div class="hud-right">
+      <div class="timer-box">
+        <span class="timer-val" id="timerVal">02:00</span>
+        <button class="btn-icon" id="timerBtn" title="Phím T">Bắt đầu</button>
+        <button class="btn-icon" id="timerReset" title="Đặt lại 2:00">↺</button>
+      </div>
+      <button class="btn-icon" id="scriptBtn" title="Phím N">Kịch bản nói</button>
+    </div>
+  </header>
+
+  <!-- SLIDES -->
+  <main class="stage">
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-slide="0">
+      <div class="slide-top">
+        <div>
+          <div class="eyebrow">PHẦN 1 · MỔ XẺ SỰ CỐ &amp; QUYẾT ĐỊNH BỊ THIẾU</div>
+          <h1 class="title">Lỗi kỹ thuật không tự làm mất tàu — chuỗi đứt ở quyết định quản trị</h1>
+        </div>
+        <span class="time-chip">⏱ 0:00 – 0:35</span>
+      </div>
+
+      <div class="hero-quote">
+        <strong>Tóm tắt 1 câu:</strong> Tàu thăm dò Mars Climate Orbiter của NASA bị mất khi tiến vào quỹ đạo sao Hỏa ngày <strong>23/9/1999</strong> sau gần <strong>5 tháng</strong> sai lệch quỹ đạo không được đưa vào quy trình xử lý bất thường chính thức.
+      </div>
+
+      <div class="chain-grid">
+        <div class="step-card ok">
+          <div class="step-head"><span class="step-num">BƯỚC 1</span><span class="badge yes">CÓ</span></div>
+          <div class="step-title">Lỗi tồn tại</div>
+          <div class="step-desc">Phần mềm mặt đất nhà thầu xuất xung lực theo đơn vị Anh (<code>lbf·s</code>), trái đặc tả hệ mét (<code>N·s</code>).</div>
+          <span class="ev-tag">Bằng chứng: D1, D2</span>
+        </div>
+        <div class="chain-arrow">→</div>
+        <div class="step-card ok">
+          <div class="step-head"><span class="step-num">BƯỚC 2</span><span class="badge yes">CÓ</span></div>
+          <div class="step-title">Có người thấy lỗi</div>
+          <div class="step-desc">Từ <strong>tháng 4/1999</strong>, kỹ sư nhận thấy sai lệch quỹ đạo và chỉ trao đổi nội bộ qua <strong>email</strong>.</div>
+          <span class="ev-tag">Bằng chứng: D3, D4</span>
+        </div>
+        <div class="chain-arrow">→</div>
+        <div class="step-card broken">
+          <div class="step-head"><span class="step-num">BƯỚC 3 · ĐỨT CHUỖI</span><span class="badge no">KHÔNG</span></div>
+          <div class="step-title">Quyết định chính thức</div>
+          <div class="step-desc">Vấn đề <strong>không vào quy trình xử lý bất thường chính thức</strong>, nên không có quyết định nào được ban hành.</div>
+          <span class="ev-tag">Bằng chứng: D5 (MIB 10/11/1999)</span>
+        </div>
+        <div class="chain-arrow">→</div>
+        <div class="step-card loss">
+          <div class="step-head"><span class="step-num">HẬU QUẢ</span><span class="badge mars">ĐỘ TRỄ ~5 THÁNG</span></div>
+          <div class="step-title">Mất tàu (23/9/1999)</div>
+          <div class="step-desc">Sai lệch kéo dài từ 04/1999 đến 23/9/1999; tàu mất tín hiệu khi vào quỹ đạo sao Hỏa.</div>
+          <span class="ev-tag">Bằng chứng: D6, D7</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel accent-red">
+          <h3>⚖️ Quyết định nào đã không được ra?</h3>
+          <ul>
+            <li><strong>Trước vận hành (D2):</strong> Quyết định phê duyệt tuân thủ đặc tả giao tiếp dữ liệu hệ mét (<code>N·s</code>) có kiểm chứng bắt buộc trước khi nhận dữ liệu từ nhà thầu.</li>
+            <li><strong>Khi thấy sai lệch tháng 4/1999 (D3–D5):</strong> Quyết định chính thức kích hoạt quy trình xử lý bất thường và tạm dừng dùng dữ liệu nghi sai thay vì dừng ở email.</li>
+          </ul>
+        </div>
+        <div class="panel accent-cyan">
+          <h3>👤 Ai lẽ ra phải quyết? (Vai trò &amp; Chức danh)</h3>
+          <p><strong>Vai trò: Owner</strong> — Chức danh: <strong>Giám đốc quản lý sứ mệnh Mars Climate Orbiter</strong>.</p>
+          <p>Là người chịu trách nhiệm giải trình cao nhất khi mất tàu và có thẩm quyền phê duyệt nghiệm thu giao diện hoặc khóa lệnh điều hướng.</p>
+          <div class="role-chips">
+            <span class="role-chip"><b>Custodian:</b> Kỹ sư PM nhà thầu</span>
+            <span class="role-chip"><b>Steward:</b> Kỹ sư giao diện N·s</span>
+            <span class="role-chip"><b>Consumer:</b> Kỹ sư điều hướng</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-slide="1">
+      <div class="slide-top">
+        <div>
+          <div class="eyebrow">PHẦN 2 · THẺ KIỂM SOÁT ĐỀ CỬ (THẺ #1)</div>
+          <h1 class="title">Cổng kiểm định đơn vị dữ liệu giao diện tự động (Interface Unit Schema Gate)</h1>
+        </div>
+        <span class="time-chip">⏱ 0:35 – 1:25</span>
+      </div>
+
+      <div class="card-header-bar">
+        <span class="brand-sub" style="color:var(--cyan);border-color:rgba(34,211,238,.35)">📍 Đặt tại: Điểm hai hệ thống trao đổi số liệu</span>
+        <div class="criteria-pills">
+          <span class="cpill">✓ 1. Ngưỡng rõ</span>
+          <span class="cpill">✓ 2. Một người ký</span>
+          <span class="cpill">✓ 3. Tự động hóa</span>
+          <span class="cpill">✓ 4. Để lại bằng chứng</span>
+        </div>
+      </div>
+
+      <!-- Interactive Gate Simulator -->
+      <div class="sim-box">
+        <div class="sim-top">
+          <div class="sim-title">⚡ Mô phỏng luồng kiểm soát tự động tại cổng giao diện <span style="font-size:11.5px;color:var(--muted);font-weight:500">(Phím R để chạy thử)</span></div>
+          <div class="sim-controls">
+            <button class="seg-btn sel-bad" id="simBadBtn">Gửi gói sai: 120 lbf·s</button>
+            <button class="seg-btn" id="simGoodBtn">Gửi gói chuẩn: 533.8 N·s</button>
+          </div>
+        </div>
+        <div class="pipeline">
+          <div class="node">
+            <small>NGUỒN (CUSTODIAN)</small>
+            <b id="srcLabel">Phần mềm mặt đất · xuất <code>lbf·s</code></b>
+          </div>
+          <div class="node gate reject" id="gateNode">
+            <small>INTERFACE UNIT SCHEMA GATE</small>
+            <b id="gateStatus">⛔ REJECT · Sai đơn vị (yêu cầu N·s)</b>
+          </div>
+          <div class="node dest blocked" id="destNode">
+            <small>ĐÍCH (CONSUMER)</small>
+            <b id="destStatus">Hệ thống điều hướng · ĐÃ CHẶN NẠP</b>
+          </div>
+        </div>
+        <div class="sim-log reject" id="simLog">
+          <span>[validation_log] file=amd_19990419.dat | unit=lbf·s | expected=N·s | status=REJECT → auto-created Anomaly Ticket #MCO-0419</span>
+          <span>Sign-off: BLOCKED</span>
+        </div>
+      </div>
+
+      <!-- 4 Rubric Criteria -->
+      <div class="four-grid">
+        <div class="c-item">
+          <span class="lbl">1 · Khi nào báo / chặn (Ngưỡng rõ)</span>
+          <div class="val"><strong>100% tệp Small Forces</strong> truyền sang hệ thống điều hướng phải khai báo metadata <code>unit = N·s</code> và nằm trong biên vật lý hệ mét. Thiếu metadata hoặc khác <code>N·s</code> → <strong>REJECT &amp; chặn nạp ngay</strong>.</div>
+        </div>
+        <div class="c-item">
+          <span class="lbl">2 · Ai ký duyệt (Đúng một chức danh)</span>
+          <div class="val"><strong>Trưởng kỹ sư giao diện hệ thống sứ mệnh</strong> (<em>Mission Interface Lead Engineer</em>) — ký duyệt đặc tả schema, mọi thay đổi định dạng và xác nhận mở khóa khi có ngoại lệ.</div>
+        </div>
+        <div class="c-item">
+          <span class="lbl">3 · Tự động hóa thế nào</span>
+          <div class="val">Tích hợp <strong>automated schema/unit validator + contract test</strong> trong CI/CD ngay tại cổng trao đổi. Mỗi lần truyền file hay update phần mềm tự đối chiếu, chặn file sai &amp; mở <em>Anomaly Ticket</em> — <strong>không chờ email/họp</strong>.</div>
+        </div>
+        <div class="c-item">
+          <span class="lbl">4 · Bằng chứng lưu lại</span>
+          <div class="val">Nhật ký <code>validation_log</code> có timestamp (mã file, phiên bản PM, đơn vị, <code>PASS/REJECT</code>), <strong>bản ghi ký duyệt điện tử</strong> đặc tả giao diện, và <strong>mã Anomaly Ticket</strong> tự sinh.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-slide="2">
+      <div class="slide-top">
+        <div>
+          <div class="eyebrow">PHẦN 3 · CHỐT ĐỀ CỬ THẺ #1</div>
+          <h1 class="title">Chặn tận gốc ở Bước 1 &amp; Chi phí chỉ bằng ~4,6% rủi ro kỳ vọng</h1>
+        </div>
+        <span class="time-chip">⏱ 1:25 – 2:00</span>
+      </div>
+
+      <div class="cost-grid">
+        <div class="panel accent-cyan" style="gap:12px">
+          <h3>🎯 Vì sao nhóm chọn đề cử Thẻ #1?</h3>
+          <ul>
+            <li><strong>Chặn đứng sự cố ngay tại Bước 1 (nguồn phát sinh):</strong> Lỗi <code>lbf·s</code> bị chặn ngay tại <em>Điểm hai hệ thống trao đổi số liệu</em> trước khi chạm vào mô hình điều hướng — không thể tích lũy sai lệch suốt 5 tháng.</li>
+            <li><strong>Triệt tiêu sự phụ thuộc vào email cá nhân:</strong> Không cần chờ kỹ sư tự nhận ra bất thường ở Bước 2 rồi gửi email qua lại; cổng tự động chặn và mở phiếu chính thức tức thì.</li>
+            <li><strong>Chi phí vận hành dài hạn cực thấp:</strong> Sau năm đầu dựng cổng, từ năm thứ 2 chỉ tốn <strong>7.300 USD/năm</strong> (~20 USD/ngày) để kiểm 100% file mỗi ngày.</li>
+            <li><strong>Phòng vệ nhiều lớp:</strong> Chặn gốc bằng <strong>Thẻ #1</strong> (Bước 1) và có thể kết hợp <strong>Thẻ #2</strong> (ngưỡng <code>3 sigma</code> ở Bước 3) để bắt cả lỗi sai lệch khác ngoài đơn vị.</li>
+          </ul>
+        </div>
+
+        <div class="bar-card">
+          <h3 style="font-size:15px">💰 So sánh: Chi phí kiểm soát vs. Rủi ro kỳ vọng / năm</h3>
+
+          <div class="metric-row">
+            <div class="metric-head">
+              <span>Vế chi phí năm đầu: <code>50.000 + (20 × 365)</code></span>
+              <b style="color:var(--cyan)">57.300 USD/năm</b>
+            </div>
+            <div class="track"><div class="fill cost"></div></div>
+            <small style="color:var(--muted);font-size:12px">Từ năm 2 chỉ còn 20 × 365 = <strong>7.300 USD/năm</strong>. Giả định: 2 kỹ sư × 1–2 tháng dựng cổng.</small>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-head">
+              <span>Vế rủi ro kỳ vọng: <code>1%/năm × 125.000.000 USD</code></span>
+              <b style="color:var(--mars)">1.250.000 USD/năm</b>
+            </div>
+            <div class="track"><div class="fill risk"></div></div>
+            <small style="color:var(--muted);font-size:12px">Cận dưới 125 triệu USD chi phí thân tàu (D6, chưa tính phí phóng &amp; khoa học); xác suất 1%/năm là giả định nhóm.</small>
+          </div>
+
+          <div class="panel" style="padding:11px 14px;background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.35)">
+            <p style="font-size:13px;color:#D1FAE5"><strong>Kiểm tra độ nhạy:</strong> Kể cả hạ xác suất xuống mức cực bảo thủ <strong>0,1%/năm</strong>, rủi ro kỳ vọng vẫn là <strong>125.000 USD</strong> — vẫn lớn hơn gấp đôi chi phí năm đầu (57.300 USD).</p>
+          </div>
+
+          <div class="big-ratio">
+            <div class="kpi"><b>~21,8×</b><span>Rủi ro lớn hơn chi phí</span></div>
+            <div class="kpi"><b>4,6%</b><span>Tỷ lệ chi phí / rủi ro</span></div>
+            <div class="kpi"><b>7.300$</b><span>Chi phí/năm từ năm 2</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Q&A -->
+    <section class="slide" data-slide="3">
+      <div class="slide-top">
+        <div>
+          <div class="eyebrow">PHỤ LỤC · CHUẨN BỊ HỎI ĐÁP (Q&amp;A)</div>
+          <h1 class="title">3 câu hỏi phản biện thường gặp từ Giảng viên</h1>
+        </div>
+        <span class="time-chip">Bấm từng câu để mở/đóng</span>
+      </div>
+
+      <div class="qa-list">
+        <div class="qa-item">
+          <button class="qa-q" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">
+            <span>1. Vì sao chọn Thẻ 1 (57.300 USD) làm thẻ đề cử thay vì Thẻ 2 (41.000 USD)?</span>
+            <span class="kbd">Mở/Đóng</span>
+          </button>
+          <div class="qa-a">
+            <strong>Thẻ 1 chặn sự cố tận gốc ngay ở Bước 1</strong> (trước khi dữ liệu sai lọt vào hệ thống điều hướng), nên không để xảy ra 5 tháng tích lũy sai lệch hay rủi ro con người bỏ sót cảnh báo. Ngoài ra, từ năm thứ 2 chi phí chạy Thẻ 1 chỉ còn <strong>7.300 USD/năm</strong>, vẫn thấp hơn ~21,8 lần rủi ro kỳ vọng năm đầu; nhóm vẫn đề xuất kết hợp thêm Thẻ 2 ở Bước 3 làm lớp phòng vệ thứ hai.
+          </div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-q" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">
+            <span>2. Con số 125 triệu USD và xác suất 1%/năm lấy từ đâu hay tự bịa?</span>
+            <span class="kbd">Mở/Đóng</span>
+          </button>
+          <div class="qa-a">
+            Nhóm tách bạch rõ: <strong>125 triệu USD</strong> là ước đoán cận dưới chỉ tính riêng chi phí chế tạo tàu theo công bố NASA (chưa gồm chi phí phóng và giá trị khoa học; tổng chương trình ~327,6 triệu USD); còn <strong>1%/năm</strong> và chi phí dựng <strong>50.000 USD</strong> là <strong>giả định minh bạch của nhóm</strong>. Kể cả giảm xác suất xuống 0,1%/năm, rủi ro kỳ vọng vẫn là 125.000 USD &gt; 57.300 USD nên quyết định đầu tư vẫn đứng vững.
+          </div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-q" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">
+            <span>3. Tại sao người ký Thẻ 1 là Trưởng kỹ sư giao diện, còn Owner sự cố là Giám đốc quản lý sứ mệnh?</span>
+            <span class="kbd">Mở/Đóng</span>
+          </button>
+          <div class="qa-a">
+            Theo mô hình 4 vai trò (Bài 2): <strong>Trưởng kỹ sư giao diện hệ thống sứ mệnh</strong> là người nắm đặc tả kỹ thuật hàng ngày (Steward kỹ thuật giao diện) nên trực tiếp ký duyệt thay đổi schema/đơn vị ở Thẻ 1; còn ở tầng quyết định chấp nhận rủi ro sứ mệnh và khóa lệnh điều hướng toàn tàu, người chịu trách nhiệm giải trình cuối cùng (Owner) là <strong>Giám đốc quản lý sứ mệnh</strong> — tuyệt đối không gán chung cho "phòng IT" hay "nhà thầu".
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <span>Phím tắt: <span class="kbd">←</span> <span class="kbd">→</span> / <span class="kbd">Space</span> chuyển slide · <span class="kbd">1–4</span> chọn slide · <span class="kbd">R</span> chạy lại cổng kiểm định · <span class="kbd">T</span> đếm 2:00 · <span class="kbd">N</span> kịch bản nói</span>
+    <span>CaMap4Chan · Track 5 Day 01 · Data Governance</span>
+  </footer>
+</div>
+
+<!-- Speaker Script Drawer -->
+<aside class="drawer" id="drawer" aria-label="Kịch bản nói 2 phút">
+  <div class="drawer-head">
+    <b>🎙️ Kịch bản nói 2 phút (Thẻ #1)</b>
+    <button class="btn-icon" id="closeDrawer">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div class="cue">
+      <small>SLIDE 1 · 0:00 – 0:35 (55 giây tối đa)</small>
+      "Chào thầy và cả lớp, nhóm <b>CaMap4Chan</b> trình bày ca <b>Mars Climate Orbiter (1999)</b>.<br><br>
+      <b>Tóm tắt 1 câu:</b> Tàu thăm dò Mars Climate Orbiter bị mất khi vào quỹ đạo sao Hỏa ngày 23/9/1999 sau gần 5 tháng sai lệch quỹ đạo không được đưa vào quy trình xử lý bất thường chính thức.<br><br>
+      <b>Bằng chứng:</b> Theo báo cáo NASA 10/11/1999 (D3–D5), sai lệch thấy từ <b>tháng 4/1999</b> nhưng chỉ trao đổi qua <b>email</b>, không vào quy trình xử lý bất thường chính thức.<br><br>
+      <b>Quyết định bị thiếu &amp; Ai quyết:</b> Thiếu quyết định kích hoạt xử lý bất thường/tạm dừng dữ liệu nghi sai (và ký duyệt tuân thủ đặc tả N·s trước đó). Người lẽ ra quyết là <b>Owner — Giám đốc quản lý sứ mệnh</b>."
+    </div>
+    <div class="cue">
+      <small>SLIDE 2 · 0:35 – 1:25 (Chiếu Thẻ #1 + bấm mô phỏng)</small>
+      "Nhóm chiếu <b>Thẻ kiểm soát #1: Cổng kiểm định đơn vị dữ liệu giao diện tự động</b>, đặt tại <b>Điểm hai hệ thống trao đổi số liệu</b>.<br><br>
+      <b>1. Khi nào chặn:</b> 100% file Small Forces phải khai báo metadata <code>N·s</code> và đúng biên vật lý; thiếu hoặc khác N·s (như <code>lbf·s</code>) → tự động <b>REJECT và chặn nạp</b>.<br>
+      <b>2. Ai ký:</b> Đúng một chức danh — <b>Trưởng kỹ sư giao diện hệ thống sứ mệnh</b>.<br>
+      <b>3. Tự động:</b> Validator + contract test trong CI/CD tự đối chiếu mỗi lần truyền file/update phần mềm, chặn file sai và mở Anomaly Ticket ngay, không chờ email.<br>
+      <b>4. Bằng chứng:</b> <code>validation_log</code> có timestamp, bản ghi ký duyệt điện tử đặc tả và mã Anomaly Ticket."
+    </div>
+    <div class="cue">
+      <small>SLIDE 3 · 1:25 – 2:00 (Chốt vì sao chọn Thẻ #1)</small>
+      "Nhóm chọn <b>Thẻ #1</b> vì nó <b>chặn tận gốc ngay ở Bước 1</b> tại cổng trao đổi dữ liệu — lỗi <code>lbf·s</code> không bao giờ lọt được vào hệ thống điều hướng để tích lũy 5 tháng (sau đó kết hợp thêm Thẻ 2 phòng vệ Bước 3).<br><br>
+      <b>Về chi phí:</b> Năm đầu tốn <code>50.000 + 20×365 = 57.300 USD</code> (từ năm 2 chỉ còn <b>7.300 USD/năm</b>). Trong khi rủi ro kỳ vọng <code>1% × 125 triệu USD = 1.250.000 USD/năm</code> — tức chi phí thấp hơn gần <b>22 lần</b> rủi ro kỳ vọng. Cảm ơn thầy và cả lớp!"
+    </div>
+  </div>
+</aside>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const pills=[...document.querySelectorAll('.nav-pill')];
+  let idx=0;
+
+  function go(n){
+    idx=(n+slides.length)%slides.length;
+    slides.forEach((s,i)=>s.classList.toggle('active',i===idx));
+    pills.forEach((p,i)=>p.classList.toggle('active',i===idx));
+  }
+  pills.forEach(p=>p.addEventListener('click',()=>go(+p.dataset.go)));
+
+  // Gate Simulator
+  const simBadBtn=document.getElementById('simBadBtn');
+  const simGoodBtn=document.getElementById('simGoodBtn');
+  const srcLabel=document.getElementById('srcLabel');
+  const gateNode=document.getElementById('gateNode');
+  const gateStatus=document.getElementById('gateStatus');
+  const destNode=document.getElementById('destNode');
+  const destStatus=document.getElementById('destStatus');
+  const simLog=document.getElementById('simLog');
+  let simBad=true;
+
+  function setSim(isBad){
+    simBad=isBad;
+    simBadBtn.className='seg-btn'+(isBad?' sel-bad':'');
+    simGoodBtn.className='seg-btn'+(!isBad?' sel-good':'');
+    gateNode.style.transform='scale(1.04)';
+    setTimeout(()=>gateNode.style.transform='',220);
+    if(isBad){
+      srcLabel.innerHTML='Phần mềm mặt đất · xuất <code>lbf·s</code>';
+      gateNode.className='node gate reject';
+      gateStatus.textContent='⛔ REJECT · Sai đơn vị (yêu cầu N·s)';
+      destNode.className='node dest blocked';
+      destStatus.textContent='Hệ thống điều hướng · ĐÃ CHẶN NẠP';
+      simLog.className='sim-log reject';
+      simLog.innerHTML='<span>[validation_log] file=amd_19990419.dat | unit=lbf·s | expected=N·s | status=REJECT → auto-created Anomaly Ticket #MCO-0419</span><span>Sign-off: BLOCKED</span>';
+    }else{
+      srcLabel.innerHTML='Phần mềm mặt đất · xuất <code>N·s</code>';
+      gateNode.className='node gate pass';
+      gateStatus.textContent='✅ PASS · Đúng đặc tả hệ mét (N·s)';
+      destNode.className='node dest accepted';
+      destStatus.textContent='Hệ thống điều hướng · NẠP THÀNH CÔNG';
+      simLog.className='sim-log pass';
+      simLog.innerHTML='<span>[validation_log] file=amd_19990419.dat | unit=N·s | expected=N·s | status=PASS | sign_off=Mission_Interface_Lead</span><span>Status: OK</span>';
+    }
+  }
+  simBadBtn.addEventListener('click',()=>setSim(true));
+  simGoodBtn.addEventListener('click',()=>setSim(false));
+
+  // Countdown Timer (2:00)
+  let sec=120,iv=null,running=false;
+  const timerVal=document.getElementById('timerVal');
+  const timerBtn=document.getElementById('timerBtn');
+  function drawTimer(){
+    const m=Math.floor(Math.max(0,sec)/60),s=Math.abs(sec)%60;
+    timerVal.textContent=(sec<0?'-':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    timerVal.className='timer-val'+(sec<=0?' over':sec<=25?' warn':'');
+  }
+  function toggleTimer(){
+    if(running){clearInterval(iv);running=false;timerBtn.textContent='Tiếp tục';return;}
+    running=true;timerBtn.textContent='Tạm dừng';
+    iv=setInterval(()=>{sec--;drawTimer();},1000);
+  }
+  function resetTimer(){clearInterval(iv);running=false;sec=120;timerBtn.textContent='Bắt đầu';drawTimer();}
+  timerBtn.addEventListener('click',toggleTimer);
+  document.getElementById('timerReset').addEventListener('click',resetTimer);
+
+  // Script Drawer
+  const drawer=document.getElementById('drawer');
+  const scriptBtn=document.getElementById('scriptBtn');
+  function toggleDrawer(){const o=drawer.classList.toggle('open');scriptBtn.classList.toggle('on',o);}
+  scriptBtn.addEventListener('click',toggleDrawer);
+  document.getElementById('closeDrawer').addEventListener('click',toggleDrawer);
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown',e=>{
+    if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(idx+1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1);}
+    else if(['1','2','3','4'].includes(e.key)){go(+e.key-1);}
+    else if(e.key==='t'||e.key==='T'){toggleTimer();}
+    else if(e.key==='n'||e.key==='N'){toggleDrawer();}
+    else if(e.key==='r'||e.key==='R'){setSim(!simBad);}
+  });
+})();
+</script>
+</body>
+</html>

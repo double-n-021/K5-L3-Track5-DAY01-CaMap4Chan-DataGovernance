@@ -14,7 +14,7 @@ Báo cáo mổ xẻ sự cố của nhóm **CaMap4Chan**. Mỗi kết luận tr�
 Người đọc chỉ đọc phần này vẫn phải biết chuyện gì xảy ra và cần làm gì. Đưa kết luận lên đầu, chi tiết để ở dưới.
 
 - **Kết luận:** Sự cố mất tàu Mars Climate Orbiter xảy ra không chỉ vì lỗi đơn vị đo mà vì thiếu quyết định quản trị chính thức kích hoạt quy trình xử lý bất thường (khi đã thấy sai lệch từ tháng 4/1999) và thiếu quyết định ký duyệt tuân thủ đặc tả giao tiếp hệ mét (`N·s`) trước vận hành (`D2`, `D3`, `D5`).
-- **Con số đáng chú ý nhất:** Độ trễ từ lúc nhận thấy sai lệch đến khi mất tàu kéo dài khoảng 5 tháng (04/1999 – 23/9/1999), dẫn đến thiệt hại trực tiếp ước khoảng 125–327,6 triệu USD (từ cận dưới chi phí tàu đến tổng chương trình) cùng khoảng 2–5 triệu USD chi phí điều tra/làm lại (`D3`, `D6`, `D7`).
+- **Con số đáng chú ý nhất:** Độ trễ từ lúc nhận thấy sai lệch đến khi mất tàu kéo dài khoảng 5 tháng (04/1999 – 23/9/1999), dẫn đến thiệt hại trực tiếp ước khoảng 125–330 triệu USD (từ cận dưới chi phí tàu đến tổng chương trình) cùng khoảng 0,3–1 triệu USD (2.000–5.000 giờ-người) chi phí điều tra/làm lại (`D3`, `D6`, `D7`).
 - **Đề nghị:** Giám đốc quản lý sứ mệnh phê duyệt triển khai kiểm soát **Ngưỡng kích hoạt phiếu bất thường quỹ đạo tự động** (Thẻ 2 — chi phí năm đầu 41.000 USD, rẻ nhất mà vẫn chặn được chuỗi đứt) trước đợt phát hành kế tiếp, đồng thời giao Trưởng kỹ sư giao diện hệ thống sứ mệnh triển khai song song Cổng kiểm định đơn vị dữ liệu giao diện tự động (Thẻ 1).
 
 ## Dòng thời gian
