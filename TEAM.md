@@ -2,7 +2,7 @@
 
 - **Tên nhóm:** CaMap4Chan
 - **Lớp:** L3B - Track 5
-- **Ca được giao:** Ca 1: Mars Climate Orbiter (NASA, 1999)
+- **Ca được giao:** Cả 3 ca (Ca 1: Mars Climate Orbiter; Ca 2: London Whale; Ca 3: Robodebt)
 
 ## Thành viên và phân công
 
