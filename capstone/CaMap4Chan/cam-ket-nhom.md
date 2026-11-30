@@ -20,7 +20,7 @@
 | Mục | Nhóm ghi |
 |---|---|
 | Tên nhóm và thành viên, kèm vai | **Nhóm:** CaMap4Chan — [Thành viên 1] (Trưởng nhóm + Người trình bày); [Thành viên 2] (Steward dữ liệu + Phụ trách rủi ro AI); [Thành viên 3] (Phụ trách quyền riêng tư) |
-| Mục tiêu của nhóm cho capstone, một câu | [Điền mục tiêu 1 câu do cả nhóm thống nhất] |
-| Nhóm ra quyết định thế nào khi bất đồng, và ai là người chốt | [Điền nguyên tắc thảo luận & xác nhận người chốt cuối `A` là Trưởng nhóm] |
-| Lịch làm việc cố định mỗi tuần | [Điền ngày/giờ cố định mỗi tuần của 3 thành viên] |
+| Mục tiêu của nhóm cho capstone, một câu | Xây dựng khung quản trị dữ liệu và AI cho CaseCo có quyền quyết định rõ ràng, bằng chứng truy vết được và bộ kiểm soát khả thi về mặt kinh tế xuyên suốt Track 5. |
+| Nhóm ra quyết định thế nào khi bất đồng, và ai là người chốt | Thảo luận dựa trên bằng chứng và đối chiếu Rubric/luật trong tối đa 10 phút → biểu quyết theo đa số (2/3) → nếu vẫn bế tắc hoặc quá thời gian, Trưởng nhóm (A — [Thành viên 1]) là người chốt quyết định cuối cùng và ghi lại lý do để cả nhóm tuân theo. |
+| Lịch làm việc cố định mỗi tuần | Tối Thứ Tư (20:00–21:30) rà soát tiến độ/PR và Tối Chủ Nhật (20:00–21:30) kiểm chéo & chốt bài trước hạn nộp (nhóm điều chỉnh linh hoạt khi có lịch học chung). |
 | Nơi lưu sản phẩm, và ai giữ | Repo GitHub `K5-L3-Track5-DAY01-CaMap4Chan-DataGovernance` (thư mục `capstone/CaMap4Chan/` & `TEAM.md` ở gốc repo); [Thành viên 1] giữ quyền quản lý repo & kiểm tra nộp bài |
