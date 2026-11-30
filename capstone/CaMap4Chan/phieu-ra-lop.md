@@ -19,7 +19,7 @@
 
 ## 3. Từ Huy Bảo (2A202604021)
 
-- **Bối cảnh (nơi làm việc):** Đối tác dịch vụ bên ngoài đề nghị trích xuất dữ liệu hành vi và thông tin liên hệ của khách hàng để thiết kế gói ưu đãi liên kết, nhưng các nhóm vận hành và kỹ thuật đang đùn đẩy vì chưa rõ ai có quyền duyệt cho chia sẻ.
-- **Quyết định cụ thể bị thiếu:** Phê duyệt tiêu chí chia sẻ dữ liệu khách hàng cho đối tác bên ngoài (danh mục trường dữ liệu được phép cung cấp, yêu cầu sự đồng ý hợp lệ của chủ thể dữ liệu và điều kiện khử nhận dạng bắt buộc) trước khi trích xuất.
-- **Người giữ quyết định (chức danh nghiệp vụ):** Giám đốc Vận hành (Chief Operating Officer).
-- **Lý do:** Đây là người sở hữu quy trình vận hành dịch vụ và chịu trách nhiệm giải trình về mục đích khai thác dữ liệu khách hàng cùng rủi ro pháp lý với đối tác thứ ba, thay vì để bộ phận kỹ thuật dữ liệu tự quyết việc xuất file.
+- **Bối cảnh thực tế (ở trường):** Kho lưu trữ Google Drive dùng chung của trường hiện chưa có người chịu trách nhiệm rõ ràng. Giảng viên tự tạo thư mục và đặt tên tệp theo thói quen cá nhân, dẫn đến tình trạng trùng lặp dữ liệu, khó tìm kiếm và không xác định được đâu là phiên bản giáo trình/slide mới nhất.
+- **Quyết định cụ thể bị thiếu:** Phê duyệt cấu trúc thư mục chuẩn, quy tắc đặt tên tệp và quy trình cập nhật phiên bản mới nhất cho toàn bộ tài liệu giảng dạy trên Google Drive của trường.
+- **Người giữ quyết định (chức danh nghiệp vụ):** Trưởng phòng Đào tạo (vai trò Data Owner phía nghiệp vụ học thuật, không giao cho bộ phận IT vận hành kỹ thuật).
+- **Lý do:** Chức danh này có thẩm quyền trực tiếp trong việc quản lý chất lượng và quy trình giảng dạy, đủ quyền hạn thống nhất quy định lưu trữ học liệu giữa các khoa/bộ môn và yêu cầu giảng viên tuân thủ đồng bộ.
