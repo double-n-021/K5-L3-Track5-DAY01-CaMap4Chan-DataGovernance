@@ -82,4 +82,4 @@
 - [x] **TV1: Chạy lệnh kiểm tra hình thức:** `L.check_submission('capstone/CaMap4Chan')` in `[OK]` đủ 3 tệp và `Sẵn sàng nộp`.
 - [x] **TV1: Kiểm tra `git status` và đảm bảo `data/`, `data/MANIFEST.json`, `labkit/` nguyên vẹn.**
 - [x] **TV1: Chuẩn bị trình bày 2 phút:** Hoàn thiện slide HTML tương tác [`demo-2phut.html`](demo-2phut.html) cho Thẻ 1 (`http://localhost:8765/demo-2phut.html`).
-- [ ] **Mỗi cá nhân (TV1, TV2, TV3): Phiếu ra lớp (0/1/2 điểm):** Mỗi bạn tự nộp phiếu ra lớp cá nhân (1 quyết định cụ thể + 1 chức danh phía nghiệp vụ + 1 câu lý do).
+- [x] **Mỗi cá nhân (TV1, TV2, TV3): Phiếu ra lớp (0/1/2 điểm):** Đã tổng hợp đủ 3 phiếu ra lớp cá nhân đạt chuẩn 2/2 tại [`phieu-ra-lop.md`](phieu-ra-lop.md).
