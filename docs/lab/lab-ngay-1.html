@@ -440,7 +440,7 @@ const DONG_TU_QD=/(quyết|phê duyệt|duyệt|dừng|đưa vào|chặn|ký|gia
 const LOI_CHUNG=/^\s*(lỗi kỹ thuật|lỗi con người|sai đơn vị|lỗi phần mềm|lỗi bảng tính)\s*\.?\s*$/iu;
 
 /* ---------------- trạng thái ---------------- */
-const KEY='ai20k-ngay1-lab-camap4chan-v1';
+const KEY='ai20k-ngay1-lab-camap4chan-v2';
 const blankCard=()=>({ten:'',dat:'',nguong:'',nguoiky:'',tudong:'',bangchung:'',ev:[],cp_dung:'',cp_lan:'',so_lan:'',xs:'',thiethai:'',donvi:'USD',giadinh:''});
 const blank=()=>({nhom:'',thanhvien:'',ca:'',tomtat:'',
   chuoi:[{tt:'',mota:'',ev:[]},{tt:'',mota:'',ev:[]},{tt:'',mota:'',ev:[]}],
@@ -449,7 +449,7 @@ const blank=()=>({nhom:'',thanhvien:'',ca:'',tomtat:'',
   the:[blankCard(),blankCard(),blankCard()]});
 const prefill=()=>({
   nhom:'CaMap4Chan',
-  thanhvien:'Thành viên 1, Thành viên 2, Thành viên 3',
+  thanhvien:'Bùi Đặng Nhật Nguyên, Nguyễn Hoàng Gia An, [Thành viên 3]',
   ca:'mco',
   tomtat:'Tàu thăm dò Mars Climate Orbiter của NASA bị mất khi tiến vào quỹ đạo sao Hỏa ngày 23/9/1999 sau gần 5 tháng sai lệch quỹ đạo không được đưa vào quy trình xử lý bất thường chính thức.',
   chuoi:[

@@ -3,7 +3,7 @@
 Báo cáo mổ xẻ sự cố của nhóm **CaMap4Chan**. Mỗi kết luận trỏ tới một chi tiết có ngày hoặc nguồn trong hồ sơ. Chấm theo [`Rubric.md`](../../Rubric.md).
 
 - **Nhóm:** CaMap4Chan
-- **Thành viên:** [Thành viên 1], Nguyễn Hoàng Gia An, [Thành viên 3]
+- **Thành viên:** Bùi Đặng Nhật Nguyên, Nguyễn Hoàng Gia An, [Thành viên 3]
 - **Ca được giao:** Ca 1 · Mars Climate Orbiter (NASA, 1999)
 
 > [!TIP]
@@ -15,7 +15,7 @@ Người đọc chỉ đọc phần này vẫn phải biết chuyện gì xảy 
 
 - **Kết luận:** Sự cố mất tàu Mars Climate Orbiter xảy ra không chỉ vì lỗi đơn vị đo mà vì thiếu quyết định quản trị chính thức kích hoạt quy trình xử lý bất thường (khi đã thấy sai lệch từ tháng 4/1999) và thiếu quyết định ký duyệt tuân thủ đặc tả giao tiếp hệ mét (`N·s`) trước vận hành (`D2`, `D3`, `D5`).
 - **Con số đáng chú ý nhất:** Độ trễ từ lúc nhận thấy sai lệch đến khi mất tàu kéo dài khoảng 5 tháng (04/1999 – 23/9/1999), dẫn đến thiệt hại trực tiếp ước khoảng 125–330 triệu USD (từ cận dưới chi phí tàu đến tổng chương trình) cùng khoảng 0,3–1 triệu USD (2.000–5.000 giờ-người) chi phí điều tra/làm lại (`D3`, `D6`, `D7`).
-- **Đề nghị:** Giám đốc quản lý sứ mệnh phê duyệt triển khai kiểm soát **Ngưỡng kích hoạt phiếu bất thường quỹ đạo tự động** (Thẻ 2 — chi phí năm đầu 41.000 USD, rẻ nhất mà vẫn chặn được chuỗi đứt) trước đợt phát hành kế tiếp, đồng thời giao Trưởng kỹ sư giao diện hệ thống sứ mệnh triển khai song song Cổng kiểm định đơn vị dữ liệu giao diện tự động (Thẻ 1).
+- **Đề nghị:** Giám đốc quản lý sứ mệnh phê duyệt triển khai **Cổng kiểm định đơn vị dữ liệu giao diện tự động** (Thẻ 1 — chi phí năm đầu 57.300 USD, từ năm 2 chỉ 7.300 USD/năm, chặn tận gốc ngay tại Bước 1) do Trưởng kỹ sư giao diện hệ thống sứ mệnh chủ trì trước đợt phát hành kế tiếp, kết hợp triển khai **Thẻ 2** (41.000 USD) làm lớp phòng vệ ở Bước 3.
 
 ## Dòng thời gian
 
@@ -85,10 +85,10 @@ Từ lúc lỗi bắt đầu đến lúc được phát hiện và xử lý. Kho
 
 Kiểm soát nhóm đề cử là "rẻ nhất mà vẫn chặn được sự cố", và lý do (một đoạn ngắn):
 
-Nhóm đề cử **Thẻ 2 — Ngưỡng kích hoạt phiếu bất thường quỹ đạo tự động** vì đây là kiểm soát có chi phí năm đầu thấp nhất (**41.000 USD**, từ năm thứ 2 chỉ còn **~6.000 USD/năm**, bằng ~1/30 rủi ro kỳ vọng 1,25 triệu USD/năm) nhưng đánh trực diện vào điểm đứt gãy ở Bước 3 của chuỗi sự cố: buộc mọi sai lệch quỹ đạo thực tế vượt `3 sigma` trong `2` chu kỳ liên tiếp phải chuyển thành phiếu bất thường chính thức có người ký (`Owner`) và khóa lệnh tiếp theo, thay vì để tín hiệu cảnh báo chìm trong email suốt 5 tháng như ở `D3–D5`. Nhóm khuyến nghị triển khai ngay **Thẻ 2** trước, rồi kết hợp **Thẻ 1** (57.300 USD năm đầu) để chặn sai đơn vị ngay tại giao diện dữ liệu.
+Nhóm đề cử **Thẻ 1 — Cổng kiểm định đơn vị dữ liệu giao diện tự động (*Interface Unit Schema Gate*)** vì kiểm soát này **chặn sự cố tận gốc ngay tại Bước 1** (ở *Điểm hai hệ thống trao đổi số liệu*), ngăn không cho dữ liệu sai đơn vị `lbf·s` lọt vào hệ thống điều hướng để tích lũy sai lệch suốt 5 tháng và triệt tiêu sự phụ thuộc vào việc con người tự phát hiện qua email (`D1–D5`). Về kinh tế, chi phí năm đầu là **57.300 USD** (chỉ bằng **~4,6%**, thấp hơn **~21,8 lần** rủi ro kỳ vọng 1,25 triệu USD/năm), và từ năm thứ 2 vận hành chỉ còn **7.300 USD/năm** (tương đương ~20 USD/ngày). Mặc dù **Thẻ 2** có chi phí năm đầu thấp hơn (41.000 USD), Thẻ 1 chặn ngay từ đầu nguồn; nhóm khuyến nghị triển khai ưu tiên **Thẻ 1** ngay đợt 1 và kết hợp **Thẻ 2** làm lớp phòng vệ thứ hai tại Bước 3.
 
 | Việc cần làm | Chủ trì (một chức danh) | Hạn | Ưu tiên (cao, vừa, thấp) |
 |---|---|---|---|
-| Thiết lập quy tắc ngưỡng 3 sigma và tích hợp mở `P1 Anomaly Ticket` tự động (Thẻ 2) | Giám đốc quản lý sứ mệnh Mars Climate Orbiter | Tuần 1–2 sau phê duyệt | cao |
-| Triển khai Cổng kiểm định đơn vị dữ liệu giao diện `N·s` tự động (Thẻ 1) | Trưởng kỹ sư giao diện hệ thống sứ mệnh | Tuần 2–4 sau phê duyệt | cao |
+| Triển khai Cổng kiểm định đơn vị dữ liệu giao diện `N·s` tự động (Thẻ 1) | Trưởng kỹ sư giao diện hệ thống sứ mệnh | Tuần 1–2 sau phê duyệt | cao |
+| Thiết lập quy tắc ngưỡng 3 sigma và tích hợp mở `P1 Anomaly Ticket` tự động (Thẻ 2) | Giám đốc quản lý sứ mệnh Mars Climate Orbiter | Tuần 2–4 sau phê duyệt | cao |
 | Xây dựng bộ *golden test vectors* và cổng CI/CD Release Gate liên tổ chức (Thẻ 3) | Giám đốc đảm bảo chất lượng sứ mệnh | Tháng 2 sau phê duyệt | vừa |

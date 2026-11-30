@@ -7,11 +7,11 @@
 
 | Vai | Việc trong cả khóa | Thành viên (Nhóm 3 người) |
 |---|---|---|
-| Trưởng nhóm | Giữ tiến độ, ký nộp bài: là A của nhóm | [Thành viên 1] |
+| Trưởng nhóm | Giữ tiến độ, ký nộp bài: là A của nhóm | Bùi Đặng Nhật Nguyên |
 | Steward dữ liệu | Giữ định nghĩa và quy tắc chất lượng trong mọi sản phẩm của nhóm | Nguyễn Hoàng Gia An |
 | Phụ trách quyền riêng tư | Theo dõi mọi chỗ dùng dữ liệu cá nhân, đối chiếu Luật 91/2025 | [Thành viên 3] |
 | Phụ trách rủi ro AI | Theo dõi các mô hình của CaseCo và ba điểm kiểm soát AI | Nguyễn Hoàng Gia An |
-| Người trình bày | Trình bày và bảo vệ bài của nhóm | [Thành viên 1] |
+| Người trình bày | Trình bày và bảo vệ bài của nhóm | Bùi Đặng Nhật Nguyên |
 
 *(Lưu ý kiểm tra chéo để tránh kiểu hỏng "Steward kiêm nhiệm": mọi sản phẩm của Thành viên 2 đều do Thành viên 1 hoặc 3 rà soát lại trước khi chốt.)*
 
@@ -19,8 +19,8 @@
 
 | Mục | Nhóm ghi |
 |---|---|
-| Tên nhóm và thành viên, kèm vai | **Nhóm:** CaMap4Chan — [Thành viên 1] (Trưởng nhóm + Người trình bày); Nguyễn Hoàng Gia An (Steward dữ liệu + Phụ trách rủi ro AI); [Thành viên 3] (Phụ trách quyền riêng tư) |
+| Tên nhóm và thành viên, kèm vai | **Nhóm:** CaMap4Chan — Bùi Đặng Nhật Nguyên (Trưởng nhóm + Người trình bày); Nguyễn Hoàng Gia An (Steward dữ liệu + Phụ trách rủi ro AI); [Thành viên 3] (Phụ trách quyền riêng tư) |
 | Mục tiêu của nhóm cho capstone, một câu | Xây dựng khung quản trị dữ liệu và AI cho CaseCo có quyền quyết định rõ ràng, bằng chứng truy vết được và bộ kiểm soát khả thi về mặt kinh tế xuyên suốt Track 5. |
-| Nhóm ra quyết định thế nào khi bất đồng, và ai là người chốt | Thảo luận dựa trên bằng chứng và đối chiếu Rubric/luật trong tối đa 10 phút → biểu quyết theo đa số (2/3) → nếu vẫn bế tắc hoặc quá thời gian, Trưởng nhóm (A — [Thành viên 1]) là người chốt quyết định cuối cùng và ghi lại lý do để cả nhóm tuân theo. |
+| Nhóm ra quyết định thế nào khi bất đồng, và ai là người chốt | Thảo luận dựa trên bằng chứng và đối chiếu Rubric/luật trong tối đa 10 phút → biểu quyết theo đa số (2/3) → nếu vẫn bế tắc hoặc quá thời gian, Trưởng nhóm (A — Bùi Đặng Nhật Nguyên) là người chốt quyết định cuối cùng và ghi lại lý do để cả nhóm tuân theo. |
 | Lịch làm việc cố định mỗi tuần | Tối Thứ Tư (20:00–21:30) rà soát tiến độ/PR và Tối Chủ Nhật (20:00–21:30) kiểm chéo & chốt bài trước hạn nộp (nhóm điều chỉnh linh hoạt khi có lịch học chung). |
-| Nơi lưu sản phẩm, và ai giữ | Repo GitHub `K5-L3-Track5-DAY01-CaMap4Chan-DataGovernance` (thư mục `capstone/CaMap4Chan/` & `TEAM.md` ở gốc repo); [Thành viên 1] giữ quyền quản lý repo & kiểm tra nộp bài |
+| Nơi lưu sản phẩm, và ai giữ | Repo GitHub `K5-L3-Track5-DAY01-CaMap4Chan-DataGovernance` (thư mục `capstone/CaMap4Chan/` & `TEAM.md` ở gốc repo); Bùi Đặng Nhật Nguyên giữ quyền quản lý repo & kiểm tra nộp bài |
