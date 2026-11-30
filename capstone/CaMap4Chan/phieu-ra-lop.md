@@ -12,10 +12,10 @@
 
 ## 2. Nguyễn Hoàng Gia An (2A202603799)
 
-- **Bối cảnh thực tế (nơi làm việc):** Khi tổng hợp báo cáo điều hành, bộ phận Bán hàng (tính theo giá trị hợp đồng vừa ký) và bộ phận Kế toán (tính theo doanh thu đã xuất hóa đơn hoặc thực thu) đưa ra hai con số khác nhau, nhưng doanh nghiệp chưa xác định rõ ai có quyền chốt cách tính chính thức.
-- **Quyết định cụ thể bị thiếu:** Phê duyệt và ban hành định nghĩa chuẩn về chỉ số "doanh thu" (thời điểm ghi nhận, điều kiện tính và các khoản giảm trừ) dùng thống nhất trong báo cáo điều hành.
-- **Người giữ quyết định (chức danh nghiệp vụ):** Giám đốc Tài chính (CFO) (vai trò Data Owner phía nghiệp vụ, không phải một phòng ban chung chung).
-- **Lý do:** Cách tính doanh thu ảnh hưởng trực tiếp đến việc đánh giá hiệu quả kinh doanh toàn công ty, tính lương thưởng hiệu suất và quyết định phân bổ ngân sách, nên cần người đứng đầu khối tài chính chịu trách nhiệm giải trình cao nhất phê duyệt.
+- **Bối cảnh thực tế (nơi làm việc):** Nhân viên thường xuyên tải tài liệu nội bộ (báo cáo khách hàng, hợp đồng, kế hoạch sản phẩm) lên các công cụ AI bên ngoài để tóm tắt, nhưng chưa có quy định rõ ai có thẩm quyền cho phép hoặc từ chối việc sử dụng từng loại tài liệu.
+- **Quyết định cụ thể bị thiếu:** Phê duyệt danh mục và mức độ phân loại tài liệu nội bộ được phép đưa vào công cụ AI bên ngoài để tóm tắt hoặc xử lý.
+- **Người giữ quyết định (chức danh nghiệp vụ):** Trưởng phòng nghiệp vụ sở hữu tài liệu đó (ví dụ: Giám đốc Kinh doanh đối với tài liệu bán hàng — đóng vai trò Data Owner, thay vì giao cho bộ phận IT).
+- **Lý do:** Người đứng đầu đơn vị nghiệp vụ trực tiếp tạo ra và sử dụng dữ liệu là người hiểu rõ nhất mục đích công việc, giá trị thương mại cũng như mức độ nhạy cảm của nội dung, từ đó chịu trách nhiệm giải trình nếu xảy ra rủi ro rò rỉ thông tin.
 
 ## 3. Từ Huy Bảo (2A202604021)
 
